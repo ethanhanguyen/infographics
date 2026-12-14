@@ -200,6 +200,9 @@ The result lands at `infographics/<slug>/render.png`, with `content.json` and th
 | `concept-grid` | Sectioned cards with small diagrams — 3×N educational grids | [`templates/concept-grid/preview.png`](templates/concept-grid/preview.png) |
 | `technique-cards` | Dense numbered panels with captions — comparison / reference charts | [`templates/technique-cards/preview.png`](templates/technique-cards/preview.png) |
 | `tier-table` | Graded rows of icon cells — S/A/B/C boards | [`templates/tier-table/preview.png`](templates/tier-table/preview.png) |
+| `bento` | Mixed-size tile dashboard with a hero — 3×4 grid, spans sum to 12 | [`templates/bento/preview.png`](templates/bento/preview.png) |
+| `compare` | Two-column face-off with a verdict band — binary A vs B | [`templates/compare/preview.png`](templates/compare/preview.png) |
+| `roadmap` | Phased timeline slide — 2–5 phases, landscape | [`templates/roadmap/preview.png`](templates/roadmap/preview.png) |
 | `custom` | A new style authored from your reference screenshot | [`references/new-templates.md`](references/new-templates.md) |
 
 ## How it works
