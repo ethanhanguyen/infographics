@@ -29,6 +29,8 @@ function parseArgs(argv) {
 
 /* ------------------------------ check helpers ---------------------------- */
 
+const NEW_TEMPLATES = ["bento", "compare", "roadmap"];
+
 const issues = [];
 const add = (field, error, fix) => issues.push({ field, error, fix });
 
@@ -207,6 +209,52 @@ function checkVisual(vf, v, icons, types) {
       if (it.icon != null && !icons.has(it.icon)) add(`${vf}.items[${i}].icon`, `unknown icon "${it.icon}"`, "use a name from window.ICONS or drop the icon");
       len(`${vf}.items[${i}].label`, it.label, 24, "shorten the iconrow label to 24 chars or fewer", true);
     });
+
+  } else if (t === "timeline") {
+    const items = arr(`${vf}.items`, v.items, 2, 6, "timeline needs 2..6 items");
+    if (items) items.forEach((it, i) => {
+      if (!isPlainObj(it)) { add(`${vf}.items[${i}]`, "must be an object with label", "write timeline items as {label, date?, sub?, tone?}"); return; }
+      len(`${vf}.items[${i}].label`, it.label, 16, "shorten the timeline label to 16 chars or fewer", true);
+      len(`${vf}.items[${i}].date`, it.date, 10, "shorten the timeline date to 10 chars or fewer");
+      len(`${vf}.items[${i}].sub`, it.sub, 14, "shorten the timeline sub to 14 chars or fewer");
+      toneIn(`${vf}.items[${i}].tone`, it.tone);
+    });
+
+  } else if (t === "vs") {
+    ["left", "right"].forEach((side) => {
+      const sf = `${vf}.${side}`;
+      const s = v[side];
+      if (!isPlainObj(s)) { add(sf, "must be an object", `write ${side} as {title, tone?, points}`); return; }
+      len(`${sf}.title`, s.title, 16, "shorten the vs title to 16 chars or fewer", true);
+      toneIn(`${sf}.tone`, s.tone);
+      const pts = arr(`${sf}.points`, s.points, 2, 5, "vs needs 2..5 points per side");
+      if (pts) pts.forEach((p, i) => {
+        if (!isPlainObj(p)) { add(`${sf}.points[${i}]`, "must be an object with label", "write vs points as {label, note?}"); return; }
+        len(`${sf}.points[${i}].label`, p.label, 22, "shorten the vs point label to 22 chars or fewer", true);
+        len(`${sf}.points[${i}].note`, p.note, 14, "shorten the vs point note to 14 chars or fewer");
+      });
+    });
+
+  } else if (t === "quadrant") {
+    if (!isPlainObj(v.axes)) {
+      add(`${vf}.axes`, "must be an object", "write axes as {x: {low, high}, y: {low, high}}");
+    } else {
+      for (const ax of ["x", "y"]) {
+        const a = v.axes[ax];
+        const af = `${vf}.axes.${ax}`;
+        if (!isPlainObj(a)) { add(af, "must be an object", `write axes.${ax} as {low, high}`); continue; }
+        len(`${af}.low`, a.low, 10, "shorten the axis label to 10 chars or fewer", true);
+        len(`${af}.high`, a.high, 10, "shorten the axis label to 10 chars or fewer", true);
+      }
+    }
+    const items = arr(`${vf}.items`, v.items, 2, 8, "quadrant needs 2..8 items");
+    if (items) items.forEach((it, i) => {
+      if (!isPlainObj(it)) { add(`${vf}.items[${i}]`, "must be an object with label, x, y", "write quadrant items as {label, x, y, tone?}"); return; }
+      len(`${vf}.items[${i}].label`, it.label, 18, "shorten the quadrant label to 18 chars or fewer", true);
+      numIn(`${vf}.items[${i}].x`, it.x, 0, 100, "quadrant x is a 0..100 percent", true);
+      numIn(`${vf}.items[${i}].y`, it.y, 0, 100, "quadrant y is a 0..100 percent", true);
+      toneIn(`${vf}.items[${i}].tone`, it.tone);
+    });
   }
 }
 
@@ -286,8 +334,8 @@ async function main() {
       const missing = ["template.html", "template.js"].filter((f) => !existsSync(path.join(dir, f)));
       if (missing.length) add("template", `missing ${missing.join(", ")} in ${dir}`, `create ${missing.join(" and ")} in the template dir (see references/new-templates.md)`);
     }
-  } else if (!KNOWN_TEMPLATES.includes(tpl)) {
-    add("template", `unknown template "${tpl}"`, `use one of: ${KNOWN_TEMPLATES.join(", ")} — or custom with --template-dir`);
+  } else if (!KNOWN_TEMPLATES.includes(tpl) && !NEW_TEMPLATES.includes(tpl)) {
+    add("template", `unknown template "${tpl}"`, `use one of: ${KNOWN_TEMPLATES.concat(NEW_TEMPLATES).join(", ")} — or custom with --template-dir`);
   }
 
   /* header */
@@ -349,6 +397,79 @@ async function main() {
             if (c.icon != null && !icons.has(c.icon)) add(`${cf}.icon`, `unknown icon "${c.icon}"`, "use a name from window.ICONS or drop the icon");
             if (c.mark != null && !["up", "down", "left", "right"].includes(c.mark)) add(`${cf}.mark`, "must be one of up, down, left, right", "use a valid mark direction");
             if (c.checked != null && typeof c.checked !== "boolean") add(`${cf}.checked`, "must be a boolean", "set checked to true or false");
+          });
+        }
+      });
+    }
+  }
+
+  /* tiles (bento only) */
+  if (tpl === "bento") {
+    const tiles = content.tiles;
+    if (!Array.isArray(tiles) || tiles.length < 2 || tiles.length > 8) {
+      add("tiles", `bento needs 2..8 tiles (got ${Array.isArray(tiles) ? tiles.length : "none"})`, "add one object per tile: {w?, h?, title, big?, bigSub?, tag?, visual?, foot?}");
+    } else {
+      tiles.forEach((tl, i) => {
+        const tf = `tiles[${i}]`;
+        if (!isPlainObj(tl)) { add(tf, "tile must be an object", "write tiles as {w?, h?, title, ...}"); return; }
+        if (tl.w != null) intIn(`${tf}.w`, tl.w, 1, 2, "tile w is a column span: 1 or 2");
+        if (tl.h != null) intIn(`${tf}.h`, tl.h, 1, 2, "tile h is a row span: 1 or 2");
+        len(`${tf}.title`, tl.title, 24, "shorten the tile title to 24 chars or fewer", true);
+        len(`${tf}.big`, tl.big, 8, "big is 8 chars or fewer (e.g. $4.12)");
+        len(`${tf}.bigSub`, tl.bigSub, 20, "shorten the tile bigSub to 20 chars or fewer");
+        len(`${tf}.tag`, tl.tag, 28, "shorten the tile tag to 28 chars or fewer");
+        len(`${tf}.foot`, tl.foot, 24, "shorten the tile foot to 24 chars or fewer");
+        if (tl.visual != null) {
+          checkVisual(`${tf}.visual`, tl.visual, icons, types);
+          visuals++;
+        }
+      });
+    }
+  }
+
+  /* versus (compare only) */
+  if (tpl === "compare") {
+    const vs = content.versus;
+    if (!isPlainObj(vs)) {
+      add("versus", "missing", "compare needs versus: {left, right, verdict?}");
+    } else {
+      for (const side of ["left", "right"]) {
+        const sf = `versus.${side}`;
+        const s = vs[side];
+        if (!isPlainObj(s)) { add(sf, "must be an object", `write ${side} as {name, tone?, points}`); continue; }
+        len(`${sf}.name`, s.name, 16, "shorten the side name to 16 chars or fewer", true);
+        toneIn(`${sf}.tone`, s.tone);
+        const pts = arr(`${sf}.points`, s.points, 3, 6, "versus needs 3..6 points per side");
+        if (pts) pts.forEach((p, i) => {
+          if (!isPlainObj(p)) { add(`${sf}.points[${i}]`, "must be an object with label", "write points as {label, note?}"); return; }
+          len(`${sf}.points[${i}].label`, p.label, 22, "shorten the point label to 22 chars or fewer", true);
+          len(`${sf}.points[${i}].note`, p.note, 14, "shorten the point note to 14 chars or fewer");
+        });
+      }
+      len("versus.verdict", vs.verdict, 60, "shorten the verdict to 60 chars or fewer");
+    }
+  }
+
+  /* phases (roadmap only) */
+  if (tpl === "roadmap") {
+    const phases = content.phases;
+    if (!Array.isArray(phases) || phases.length < 2 || phases.length > 5) {
+      add("phases", `roadmap needs 2..5 phases (got ${Array.isArray(phases) ? phases.length : "none"})`, "add one object per phase: {label, date?, tone?, items}");
+    } else {
+      phases.forEach((p, i) => {
+        const pf = `phases[${i}]`;
+        if (!isPlainObj(p)) { add(pf, "phase must be an object", "write phases as {label, date?, tone?, items}"); return; }
+        len(`${pf}.label`, p.label, 18, "shorten the phase label to 18 chars or fewer", true);
+        len(`${pf}.date`, p.date, 10, "shorten the phase date to 10 chars or fewer");
+        toneIn(`${pf}.tone`, p.tone);
+        if (!Array.isArray(p.items) || p.items.length > 4) {
+          add(`${pf}.items`, "must be an array of 0..4 items", "give each phase up to 4 items");
+        } else {
+          p.items.forEach((it, ii) => {
+            const itf = `${pf}.items[${ii}]`;
+            if (!isPlainObj(it)) { add(itf, "item must be an object", "write items as {label, icon?}"); return; }
+            len(`${itf}.label`, it.label, 22, "shorten the item label to 22 chars or fewer", true);
+            if (it.icon != null && !icons.has(it.icon)) add(`${itf}.icon`, `unknown icon "${it.icon}"`, "use a name from window.ICONS or drop the icon");
           });
         }
       });

@@ -21,3 +21,55 @@ the `hint` is usually the fix. If nothing here helps, open an issue with the fai
 | CI render differs from local (font metrics, wrapping, overflow flips) | Different Chrome version / platform fonts between machines | Pin the Chrome version used in CI, set `CHROME_PATH` explicitly, and rely on the committed fonts in `assets/fonts/` (they remove system-font variance). Trust overflow-check's exit code within a single environment rather than comparing PNG bytes across them |
 | PNG size isn't what was requested | `size` out of schema range or omitted | `w` must be 320–4000, `h` 320–6000. For social formats use the [§ Sizes](schema-guide.md#sizes) table |
 | Render is stale / doesn't reflect edited JSON | Reused an old `out.png` path or didn't re-run render after editing | The loop is render → overflow-check → view, every time; `content.json` edits do nothing until re-rendered |
+
+## Quality gate (audit.mjs)
+
+`node scripts/audit.mjs content.json` is the machine quality gate — run it after
+every render (SKILL.md workflow step 6). Exit 0 prints `AUDIT OK: <n> elements
+checked, 0 issues`; exit 1 prints one JSON issue per line
+`{"check","path","detail","fix"}` plus a hint on stderr, and collects ALL issues
+before exiting. `path` is the DOM path from `#canvas` to the offending element.
+
+Deliberate exceptions (set on the element or any ancestor):
+`data-overlap="ok"` waives collision, `data-bleed` waives containment,
+`data-margin-ratio` on `#canvas` overrides the margin ratio,
+`data-visual="none"` on a card allows zero visuals in that card.
+
+| Check | Cause | Fix |
+|---|---|---|
+| `clip` | The `[data-text]` element's own box clips its content (`scrollWidth/Height` > `clientWidth/Height`) | Text too long for its slot — shorten it in `content.json`; never edit CSS |
+| `outside` | Element bounding box crosses the `#canvas` edge (beyond ±1px) — canvas `overflow:hidden` would crop it | Shorten text or shrink/reposition the visual in `content.json` |
+| `collision` | Two leaf text elements' rects intersect with overlap > 16px² | Template bug (bad spacing/positioning) — report it, or adjust content placement; if the overlap is intentional, set `data-overlap="ok"` on their shared container |
+| `align` | Direct children of a `[data-align="row"]`/`[data-align="col"]` container differ by more than 2px in top/left | Template bug — fix the container's layout, or drop the `data-align` marker if alignment isn't required |
+| `contain` | A `[data-text]` element escapes its `offsetParent`'s padding box (e.g. absolutely-positioned notes sticking out of a card) | Keep the text inside its container, or mark the deliberate escape with `data-bleed` on the element/ancestor |
+| `contrast` | Text color vs its effective composited background is below WCAG 4.5:1 (3:1 allowed only for ≥24px bold) | Change the tone/label color via `palette` in `content.json`, or fix the container background in the template |
+| `minfont` | Computed font-size below 11px on a text element | Raise the template's font token to ≥11px, or shorten the label so it fits at readable size |
+| `margin` | `#canvas` `padding-left` is under 6% of canvas width | Increase canvas padding in the template, or set `data-margin-ratio` if the tight margin is intentional |
+| `anchor` | A card container holds ≠1 `[data-visual]` element (0 without `data-visual="none"`, or ≥2) | Give each card exactly one visual, tag visual-free cards `data-visual="none"` — template-side fix |
+
+## Golden drift
+
+`tests/golden/<template>.png` + `tests/golden/hashes.json` are committed
+perceptual baselines. `node scripts/golden.mjs check` re-renders every
+`templates/<t>/example.json` at scale 1 in a temp dir, computes an 8×8
+grayscale average-hash, and compares it to the baseline: hamming distance ≤ 6
+passes; > 6 exits 1 with
+`{"check":"golden","template":...,"distance":...,"hint":...}`.
+
+Distance is a coarse guard: small text edits, sub-pixel wrapping or font
+rounding stay under the threshold; layout shifts, palette changes or structural
+template edits blow past it. On drift, diff `tests/golden/<template>.png`
+against a fresh `out/` render of the same example to see what moved.
+
+Accept procedure (only after confirming the change is intentional):
+
+```bash
+node scripts/golden.mjs accept   # re-renders baselines + hashes.json
+git add tests/golden             # then commit together with the change
+```
+
+When NOT to accept: the drift appeared without a deliberate design change
+(unrelated template edit, dependency bump, CI-only font difference), or the
+new render itself fails overflow-check/audit. Accepting then would silently
+bless a regression — fix the cause first and let `check` pass without
+regenerating.

@@ -1,4 +1,4 @@
-name: Gallery + smoke
+name: Gallery + quality gate
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  render:
+  gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,17 +22,76 @@ jobs:
       - name: Install skill deps
         run: npm install --no-audit --no-fund
 
-      - name: Install chromium (best effort; runner images also ship Google Chrome)
+      - name: Locate Chrome (runner's preinstalled Google Chrome first, apt chromium fallback)
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium || true
           CP="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
-          if [ -n "$CP" ]; then
-            echo "CHROME_PATH=$CP" >> "$GITHUB_ENV"
+          if [ -z "$CP" ]; then
+            sudo apt-get update || true
+            sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium || true
+            CP="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          fi
+          if [ -z "$CP" ]; then
+            echo "::error::no Chrome/Chromium binary found on runner"
+            exit 1
+          fi
+          echo "CHROME_PATH=$CP" >> "$GITHUB_ENV"
+
+      - name: Quality gate (validate → render → overflow → audit → golden)
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          for f in templates/*/example.json; do
+            [ -e "$f" ] || continue
+            name="$(basename "$(dirname "$f")")"
+            echo "== gate: $name =="
+            node scripts/validate.mjs "$f"
+            node scripts/render.mjs "$f" -o "out/$name.png" --scale 1
+            node scripts/overflow-check.mjs "$f" --scale 1
+            node scripts/audit.mjs "$f"
+          done
+          if [ -f tests/golden/hashes.json ]; then
+            echo "== gate: golden =="
+            node scripts/golden.mjs check
+          else
+            echo "no tests/golden/hashes.json — skipping golden check (generate with: node scripts/golden.mjs render)"
           fi
 
-      - name: Smoke tests
-        run: bash tests/smoke.sh
+      - name: Upload gate renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-renders
+          path: out/
+          if-no-files-found: warn
+
+  gallery:
+    needs: gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install skill deps
+        run: npm install --no-audit --no-fund
+
+      - name: Locate Chrome (runner's preinstalled Google Chrome first, apt chromium fallback)
+        run: |
+          CP="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$CP" ]; then
+            sudo apt-get update || true
+            sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium || true
+            CP="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          fi
+          if [ -z "$CP" ]; then
+            echo "::error::no Chrome/Chromium binary found on runner"
+            exit 1
+          fi
+          echo "CHROME_PATH=$CP" >> "$GITHUB_ENV"
 
       - name: Render gallery (every template example at 2x)
         run: |
@@ -43,6 +102,27 @@ jobs:
             echo "rendering $name"
             node scripts/render.mjs "$f" -o "dist/$name.png" --scale 2
           done
+
+      - name: Commit refreshed previews (push to main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          mkdir -p examples
+          for f in dist/*.png; do
+            [ -e "$f" ] || continue
+            name="$(basename "$f" .png)"
+            cp "$f" "templates/$name/preview.png"
+            cp "$f" "examples/preview-$name.png"
+          done
+          if [ -n "$(git status --porcelain templates examples)" ]; then
+            git config user.name "infographics-bot"
+            git config user.email "infographics-bot@users.noreply.github.com"
+            git add templates examples
+            git commit -m "chore(ci): refresh gallery previews"
+            git push
+          else
+            echo "previews unchanged — nothing to commit"
+          fi
 
       - name: Upload gallery artifact
         if: always()

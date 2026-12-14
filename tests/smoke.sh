@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# tests/smoke.sh — doctor + render/validate/overflow every template example.
+# tests/smoke.sh — doctor + render/validate/overflow/audit every template
+# example, then a golden-hash drift check (if baselines exist).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -45,8 +46,27 @@ for dir in templates/*/; do
     FAILS=$((FAILS + 1))
     continue
   fi
+  if ! out="$(node scripts/audit.mjs "$dir/example.json" 2>&1)"; then
+    echo "FAIL $name (audit)"
+    printf '%s\n' "$out" | head -5
+    FAILS=$((FAILS + 1))
+    continue
+  fi
   echo "PASS $name"
 done
+
+echo "== golden =="
+if [ -f tests/golden/hashes.json ]; then
+  if ! out="$(node scripts/golden.mjs check 2>&1)"; then
+    echo "FAIL golden"
+    printf '%s\n' "$out" | head -10
+    FAILS=$((FAILS + 1))
+  else
+    echo "PASS golden"
+  fi
+else
+  echo "SKIP golden (no tests/golden/hashes.json — generate with: node scripts/golden.mjs render)"
+fi
 
 if [ "$FAILS" -gt 0 ]; then
   echo "smoke: $FAILS failure(s)"

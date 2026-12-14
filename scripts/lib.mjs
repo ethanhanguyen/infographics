@@ -54,7 +54,7 @@ function findRoot(from) {
 /** Absolute skill root — the directory containing SKILL.md. */
 export const ROOT = findRoot(path.dirname(fileURLToPath(import.meta.url)));
 
-export const KNOWN_TEMPLATES = ["concept-grid", "technique-cards", "tier-table"];
+export const KNOWN_TEMPLATES = ["concept-grid", "technique-cards", "tier-table", "bento", "compare", "roadmap"];
 
 export const isPlainObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 

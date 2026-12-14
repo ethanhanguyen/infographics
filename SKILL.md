@@ -47,10 +47,17 @@ unless following the custom-template path.
    node scripts/overflow-check.mjs content.json
    ```
    Exit 1 = clipped text. Fix by shortening content, never by editing CSS.
-6. **Visual QA** (if you can view images): open `out.png`, compare against
-   `templates/<name>/preview.png` for spacing/hierarchy/tone. Fix content.json →
-   re-render. **MAX 2 critique rounds**, then deliver the best render and note defects.
-   Without vision: rely on step 5 exit code only.
+6. **Audit** (machine quality gate):
+   ```bash
+   node scripts/audit.mjs content.json
+   ```
+   Checks collisions, alignment, contrast, margins, anchors. Fix reported items
+   by adjusting `content.json` (or report a template bug if the layout itself
+   is wrong). Then visual QA (if you can view images): open `out.png`, compare
+   against `templates/<name>/preview.png` for spacing/hierarchy/tone. Fix
+   content.json → re-render → re-audit. **MAX 2 critique rounds**, then deliver
+   the best render and note defects. Without vision: rely on step 5 exit code
+   plus the audit output.
 7. **Deliver**: absolute PNG path + one line on what to tweak. Offer a copy-edit
    variant (same spec, new words) — re-render costs seconds.
 
@@ -76,5 +83,6 @@ unless following the custom-template path.
 | validate exit 1 | Read each `{field, error, fix}` line; edit content.json |
 | render: no browser | `node scripts/doctor.mjs` → install Chrome or set `CHROME_PATH` |
 | overflow exit 1 | Shorten the reported `data-path` text in content.json |
+| audit exit 1 | Read each `{check}` item: clip/contain/margin → shorten text; collision/align → template bug — report issue or adjust content placement; contrast → change tone/label color via palette; golden → run `node scripts/golden.mjs accept` only if the change is intentional |
 | Render looks wrong (with vision) | Compare vs template `preview.png`; max 2 fix rounds |
 | Node < 18 | Upgrade Node; scripts use no flags newer than Node 18 |
