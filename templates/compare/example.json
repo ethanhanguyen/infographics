@@ -1,0 +1,38 @@
+{
+  "template": "compare",
+  "size": { "w": 1080, "h": 1350 },
+  "palette": "paper",
+  "header": {
+    "title": "[[RAG]] vs [[Fine-tuning]]",
+    "subtitle": "when to reach for which"
+  },
+  "versus": {
+    "left": {
+      "name": "RAG",
+      "tone": 3,
+      "points": [
+        { "label": "fresh data", "note": "live" },
+        { "label": "cheap to add", "note": "$" },
+        { "label": "citation-ready", "note": "trace" },
+        { "label": "no retraining", "note": "instant" },
+        { "label": "drifts with corpus" }
+      ]
+    },
+    "right": {
+      "name": "Fine-tuning",
+      "tone": 1,
+      "points": [
+        { "label": "baked-in style", "note": "owned" },
+        { "label": "low latency", "note": "-40%" },
+        { "label": "no retrieval cost" },
+        { "label": "needs GPUs", "note": "48GB" },
+        { "label": "stale weights" }
+      ]
+    },
+    "verdict": "RAG for knowledge, fine-tuning for behavior — ship both"
+  },
+  "footer": {
+    "left": "field notes · 03",
+    "right": "@undefinedKi"
+  }
+}

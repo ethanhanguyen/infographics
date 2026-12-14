@@ -43,8 +43,8 @@
             "labels": [
               { "text": "near cat, dog", "x": 38, "y": 12 },
               { "text": "cat · dog", "x": 30, "y": 78 },
-              { "text": "car · bus", "x": 74, "y": 54 },
-              { "text": "pizza · taco", "x": 66, "y": 92 }
+              { "text": "car · bus", "x": 74, "y": 50 },
+              { "text": "pizza · taco", "x": 66, "y": 88 }
             ]
           }
         },
@@ -93,10 +93,10 @@
             "center": { "label": "MCP" },
             "spokes": [
               { "label": "db", "icon": "database", "x": 16, "y": 22 },
-              { "label": "files", "icon": "file", "x": 14, "y": 52 },
+              { "label": "files", "icon": "file", "x": 20, "y": 52 },
               { "label": "git", "icon": "git", "x": 18, "y": 82 },
               { "label": "IDE", "icon": "terminal", "x": 84, "y": 22 },
-              { "label": "chat", "icon": "chat", "x": 86, "y": 52 },
+              { "label": "chat", "icon": "chat", "x": 80, "y": 52 },
               { "label": "agent", "icon": "sparkles", "x": 82, "y": 82 }
             ]
           }
@@ -111,9 +111,9 @@
             "ring": 58,
             "center": { "big": "4", "small": "step" },
             "steps": [
-              { "label": "think", "x": 50, "y": 12 },
-              { "label": "act", "x": 88, "y": 62 },
-              { "label": "check", "x": 14, "y": 70 }
+              { "label": "think", "x": 50, "y": 15 },
+              { "label": "act", "x": 72, "y": 84 },
+              { "label": "check", "x": 28, "y": 84 }
             ]
           }
         }

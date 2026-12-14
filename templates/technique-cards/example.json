@@ -134,8 +134,8 @@
             "type": "hub",
             "center": { "label": "LLM" },
             "spokes": [
-              { "label": "reward model", "icon": "award", "x": 22, "y": 30 },
-              { "label": "PPO", "icon": "route", "x": 78, "y": 30 },
+              { "label": "reward model", "icon": "award", "x": 22, "y": 16 },
+              { "label": "PPO", "icon": "route", "x": 78, "y": 16 },
               { "label": "A·B rank", "icon": "users", "x": 50, "y": 85 }
             ],
             "wires": false

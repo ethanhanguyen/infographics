@@ -1,0 +1,51 @@
+{
+  "template": "roadmap",
+  "size": { "w": 1920, "h": 1080 },
+  "palette": "slate",
+  "header": {
+    "title": "From [[prototype]] to [[production]]",
+    "subtitle": "an 11-week path that survives contact with users"
+  },
+  "phases": [
+    {
+      "label": "Prototype",
+      "date": "wk 1-2",
+      "tone": 3,
+      "items": [
+        { "label": "prompt + vibe eval", "icon": "sparkles" },
+        { "label": "hardcoded tools", "icon": "wrench" }
+      ]
+    },
+    {
+      "label": "Pilot",
+      "date": "wk 3-6",
+      "tone": 4,
+      "items": [
+        { "label": "real retrieval", "icon": "database" },
+        { "label": "10 golden tasks", "icon": "target" }
+      ]
+    },
+    {
+      "label": "Harden",
+      "date": "wk 7-10",
+      "tone": 2,
+      "items": [
+        { "label": "guardrails + PII", "icon": "shield" },
+        { "label": "traces + alerts", "icon": "eye" }
+      ]
+    },
+    {
+      "label": "Production",
+      "date": "wk 11+",
+      "tone": 1,
+      "items": [
+        { "label": "evals in CI", "icon": "check" },
+        { "label": "cost dashboard", "icon": "coin" }
+      ]
+    }
+  ],
+  "footer": {
+    "left": "build · measure · harden",
+    "right": "v1"
+  }
+}

@@ -3,7 +3,7 @@
    Shared visuals are compacted to fit the fixed 108px diagram strip. */
 
 #canvas {
-  padding: 34px;
+  padding: var(--s6);
   display: flex;
   flex-direction: column;
 }
@@ -11,38 +11,54 @@
 /* ---------- header ---------- */
 .tc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .tc-headmain { min-width: 0; }
-.tc-title { font-size: 44px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
-.tc-title mark { background: var(--a1); color: var(--ink); padding: 2px 10px; border-radius: 6px; }
-.tc-chip { flex: none; margin-top: 6px; }
+.tc-title {
+  font-family: var(--font-display);
+  font-size: 50px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.3;
+  /* bottom padding gives the tilted mark room without scroll overflow */
+  padding-bottom: 7px;
+}
+/* delight: the highlight sits like a placed sticker — tilted, with a darker edge */
+.tc-title mark {
+  background: var(--a1); color: var(--ink);
+  padding: var(--s1) var(--s2); border-radius: 6px;
+  display: inline-block;
+  transform: rotate(-1.5deg);
+  box-shadow: inset -2px -2px 0 color-mix(in srgb, var(--a1) 72%, var(--ink));
+}
+.tc-chip { flex: none; margin-top: var(--s2); }
 
-.tc-legend { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
-.tc-legend .lg { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; }
+.tc-legend { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s3); }
+.tc-legend .lg { display: inline-flex; align-items: center; gap: var(--s2); font-size: 14px; font-weight: 700; }
 .tc-legend .lg-ic { display: inline-flex; }
 .tc-legend .lg-ic svg { width: 16px; height: 16px; }
 
 /* ---------- grid ---------- */
 .tc-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px;
-  flex: 1; min-height: 0; margin-top: 16px;
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: var(--s3);
+  flex: 1; min-height: 0; margin-top: var(--s4);
 }
 
 /* ---------- card ---------- */
 .tc-card {
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  padding: 13px 14px;
+  min-width: 0; /* keep 1fr tracks equal despite nowrap diagram content */
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-sm);
+  padding: var(--s3) var(--s4);
   display: flex; flex-direction: column;
 }
-.tc-headrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.tc-name { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.tc-headrow { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); }
+.tc-name {
+  font-family: var(--font-display);
+  font-size: 21px; font-weight: 750; letter-spacing: -0.01em; line-height: 1.2;
+}
 .tc-chiplet {
   background: var(--dark); color: #ffffff;
   font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  padding: 3px 9px; border-radius: 6px; white-space: nowrap; flex: none;
+  padding: var(--s1) var(--s2); border-radius: 6px; white-space: nowrap; flex: none;
 }
 
 .tc-viz {
-  height: 108px; margin: 10px 0;
+  height: 108px; margin: var(--s2) 0;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
@@ -56,21 +72,21 @@
 /* ---------- page footer ---------- */
 .tc-foot {
   display: flex; justify-content: space-between; gap: 20px;
-  font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 14px;
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: var(--s4);
 }
 
 /* ---------- compact shared visuals for the 108px strip ---------- */
-.tc-viz .v-flow { min-height: 0; gap: 6px; }
-.tc-viz .v-flow .v-node { padding: 5px 10px; font-size: 12px; }
+.tc-viz .v-flow { min-height: 0; gap: var(--s2); padding: 0 var(--s2); } /* breathing room at card edges */
+.tc-viz .v-flow .v-node { padding: var(--s1) var(--s2); font-size: 12px; }
 .tc-viz .v-flow .v-arrow svg { width: 14px; height: 14px; }
-.tc-viz .v-stack { padding: 10px; gap: 7px; }
-.tc-viz .v-stack .pill { padding: 4px 12px; font-size: 12px; }
+.tc-viz .v-stack { padding: var(--s2); gap: var(--s2); }
+.tc-viz .v-stack .pill { padding: var(--s1) var(--s3); font-size: 12px; }
 /* paper accents are pale tints: keep pill text dark for contrast */
 .tc-viz .v-stack .pill.t1, .tc-viz .v-stack .pill.t2, .tc-viz .v-stack .pill.t3,
 .tc-viz .v-stack .pill.t4, .tc-viz .v-stack .pill.t5 { color: var(--ink); }
 .tc-viz .v-hub, .tc-viz .v-loop, .tc-viz .v-scatter { min-height: 0; }
-.tc-viz .v-hub .v-center { padding: 10px 16px; font-size: 13px; }
-.tc-viz .v-hub .v-spoke { padding: 5px 10px; font-size: 11px; gap: 5px; }
+.tc-viz .v-hub .v-center { padding: var(--s2) var(--s4); font-size: 13px; }
+.tc-viz .v-hub .v-spoke { padding: var(--s1) var(--s2); font-size: 11px; gap: var(--s1); }
 .tc-viz .v-hub .v-spoke svg { width: 13px; height: 13px; }
 .tc-viz .v-fill:not(.dark):not(.a1):not(.a2):not(.a3):not(.a4):not(.a5) { background: var(--dark); }
 .tc-viz .v-dots .v-cell { width: 12px; height: 12px; }

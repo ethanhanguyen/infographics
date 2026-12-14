@@ -16,11 +16,28 @@
   font-style: normal;
   font-display: block;
 }
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../../assets/fonts/BricolageGrotesque-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
 
 :root {
+  --font-display: "Bricolage Grotesque", "Inter", -apple-system, "Segoe UI", sans-serif;
   --font-sans: "Inter", -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
+  /* spacing scale — 4/8 rhythm; use these, never magic px */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  /* radius rhythm: outer surfaces 18, inner elements 10 */
   --r-card: 18px;
   --r-sm: 10px;
   --bw: 1px;
@@ -30,7 +47,7 @@
   --bg: #f2f0e6;
   --surface: #fbfaf4;
   --ink: #22211b;
-  --muted: #8a8878;
+  --muted: #6b6957;
   --line: #e3e0d2;
   --dark: #2a2a24;
   --a1: #8b7fd4; /* violet */
@@ -38,6 +55,12 @@
   --a3: #5b8a6b; /* green  */
   --a4: #d9a441; /* amber  */
   --a5: #4a7a8c; /* teal   */
+  /* darker accent variants for small text on surface (>=4.5:1) */
+  --a1-text: #5f4fae;
+  --a2-text: #a04e2a;
+  --a3-text: #3d6648;
+  --a4-text: #8a6214;
+  --a5-text: #2f5563;
   --bad: #c0392b; /* fail  */
 }
 

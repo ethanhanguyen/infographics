@@ -1,0 +1,91 @@
+/* roadmap — phased timeline slide (palette: slate, 1920x1080 landscape).
+   Header + full-width milestone timeline + one light phase card per column.
+   Phase cards are surface-on-dark, like the tier-table board cells. */
+
+#canvas {
+  /* 56px = next step on the 4/8 scale (beyond --s6) */
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- header ---------- */
+.rm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s5); }
+.rm-headmain { min-width: 0; }
+.rm-title {
+  font-family: var(--font-display);
+  font-size: 54px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.1;
+  /* padding absorbs the inline glyph extent (Bricolage A+D > line box);
+     negative margin keeps the header at its baseline height */
+  padding-bottom: 6px; margin-bottom: -6px;
+}
+/* delight: hand-dotted underline on the accent words (house signature) */
+.rm-title .acc {
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 5px, transparent 7px 12px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, currentColor 40%, transparent) 0 2px, transparent 4px 14px);
+  background-size: 100% 3px;
+  background-position: 0 100%, 5px calc(100% - 4px);
+  background-repeat: no-repeat;
+}
+.rm-sub { font-family: var(--font-mono); font-size: 16px; color: var(--muted); margin-top: var(--s2); }
+.rm-chip { flex: none; margin-top: var(--s2); background: var(--surface); color: #1b1b12; }
+
+/* ---------- timeline band ---------- */
+.rm-tl { flex: none; height: 150px; margin-top: var(--s4); }
+/* slide scale: bump the shared timeline micro-type */
+.rm-tl .v-ms-date { font-size: 14px; }
+.rm-tl .v-ms-label { font-size: 18px; }
+.rm-tl .v-ms-dot { width: 14px; height: 14px; }
+
+/* ---------- phase columns ---------- */
+.rm-cols {
+  flex: 1; min-height: 0; margin-top: var(--s4);
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px;
+  align-content: start;
+}
+.rm-cols .rm-card { max-height: 460px; }
+.ph-col {
+  /* surface-on-dark card, tier-table style: light surface, dark ink */
+  --pc-ink: #1b1b12;
+  --pc-muted: color-mix(in srgb, #1b1b12 68%, #f5f3e9);
+  position: relative;
+  background: #f5f3e9; color: var(--pc-ink);
+  border-top: 4px solid var(--a1);
+  border-radius: var(--r-card);
+  padding: var(--s5);
+  display: flex; flex-direction: column; gap: var(--s2);
+  min-height: 0;
+}
+.ph-col.t1 { border-color: var(--a1); }
+.ph-col.t2 { border-color: var(--a2); }
+.ph-col.t3 { border-color: var(--a3); }
+.ph-col.t4 { border-color: var(--a4); }
+.ph-col.t5 { border-color: var(--a5); }
+
+.ph-label {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2;
+}
+.ph-date { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--pc-muted); }
+
+.ph-items {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: var(--s2);
+  margin-top: var(--s3);
+}
+.ph-item { display: flex; align-items: center; gap: var(--s3); font-size: 13.5px; font-weight: 600; padding: var(--s1) 0; }
+.ph-item .ic { width: 16px; height: 16px; flex: none; }
+
+/* corner index, same micro-signature as the concept-grid card num */
+.ph-idx {
+  position: absolute; left: var(--s5); bottom: var(--s5);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--pc-muted);
+}
+
+/* ---------- page footer ---------- */
+.rm-foot {
+  flex: none;
+  display: flex; justify-content: space-between; gap: 20px;
+  font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-top: var(--s5);
+}

@@ -14,12 +14,13 @@
   var LEGEND_ICON = { 2: "flame", 3: "snowflake" };
 
   function cardHTML(card, toneN) {
-    var s = '<article class="tc-card" style="background:color-mix(in srgb, var(--a' + toneN + ") 20%, #ffffff)\">";
+    var draw = card.visual && window.VISUALS[card.visual.type];
+    var s = '<article class="tc-card" style="background:color-mix(in srgb, var(--a' + toneN + ") 20%, #ffffff)\"" +
+      (draw ? "" : ' data-visual="none"') + ">";
     s += '<div class="tc-headrow"><h3 class="tc-name" data-text>' + esc(card.title || "") + "</h3>";
     if (card.chip) s += '<span class="tc-chiplet" data-text>' + esc(card.chip) + "</span>";
     s += "</div>";
-    var draw = card.visual && window.VISUALS[card.visual.type];
-    if (draw) s += '<div class="tc-viz">' + draw(card.visual) + "</div>";
+    if (draw) s += '<div class="tc-viz" data-visual>' + draw(card.visual) + "</div>";
     if (card.caption) s += '<p class="tc-cap" data-text>' + esc(card.caption) + "</p>";
     return s + "</article>";
   }
@@ -48,6 +49,9 @@
     render: function (root, content) {
       var h = content.header || {};
       var out = [];
+
+      /* dense reference-board look keeps ~3.1% side margins (reference); declare the waiver */
+      root.dataset.marginRatio = "0.031";
 
       out.push('<header class="tc-head"><div class="tc-headmain">');
       out.push('<h1 class="tc-title" data-text>' + fmt(h.title || "") + "</h1>");

@@ -12,15 +12,16 @@
 
   function cardHTML(card, sec) {
     var accent = "var(--a" + (sec.tone || 1) + ")";
-    var s = '<article class="card">';
+    var draw = card.visual && window.VISUALS[card.visual.type];
+    var s = '<article class="card"' + (draw ? "" : ' data-visual="none"') + ">";
     s += '<div class="c-head"><h3 class="c-name" data-text>' + esc(card.title || "") + "</h3>";
     if (card.num) s += '<span class="c-num mono" data-text>' + esc(card.num) + "</span>";
     s += "</div>";
     if (card.tag) {
-      s += '<div class="c-tag mono" data-text style="color:' + accent + '">' + esc(card.tag) + "</div>";
+      s += '<div class="c-tag mono" data-text style="color:var(--a' + (sec.tone || 1) +
+        '-text, ' + accent + ')">' + esc(card.tag) + "</div>";
     }
-    var draw = card.visual && window.VISUALS[card.visual.type];
-    if (draw) s += '<div class="c-viz">' + draw(card.visual) + "</div>";
+    if (draw) s += '<div class="c-viz" data-visual>' + draw(card.visual) + "</div>";
     s += '<div class="c-foot">' +
       (card.foot ? '<span class="c-foot-l" data-text>• ' + esc(card.foot) + "</span>" : "<span></span>") +
       '<span class="c-arr">' + window.icon("arrowup") + "</span>" +
@@ -32,6 +33,9 @@
     render: function (root, content) {
       var h = content.header || {};
       var out = [];
+
+      /* cream look keeps ~4.4% side margins (reference); declare the waiver */
+      root.dataset.marginRatio = "0.044";
 
       out.push('<header class="hd"><div class="hd-main">');
       out.push('<h1 class="hd-title" data-text>' + fmt(h.title || "") + "</h1>");

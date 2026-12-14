@@ -21,6 +21,9 @@
       var h = content.header || {};
       var out = [];
 
+      /* board fills the square with ~3.7% side margins (reference); declare the waiver */
+      root.dataset.marginRatio = "0.037";
+
       if (h.title || h.subtitle || h.chip) {
         out.push('<header class="tt-head"><div class="tt-headmain">');
         if (h.title) out.push('<h1 class="tt-title" data-text>' + fmt(h.title) + "</h1>");
@@ -33,7 +36,8 @@
       out.push('<div class="tt-board">');
       (content.tiers || []).forEach(function (t) {
         out.push('<div class="tt-row">' +
-          '<div class="tt-grade" style="background:' + safeColor(t.color) + '" data-text>' + esc(t.grade || "") + "</div>" +
+          '<div class="tt-grade" style="background:' + safeColor(t.color) + '">' +
+          '<span class="tt-grade-l" data-text data-bleed data-overlap="ok">' + esc(t.grade || "") + "</span></div>" +
           '<div class="tt-cells">');
         (t.cells || []).forEach(function (cell) {
           out.push('<div class="tt-cell">' +

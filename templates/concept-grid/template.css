@@ -3,42 +3,63 @@
    fit overrides so shared visuals sit inside the 272px card column. */
 
 #canvas {
+  /* 48px = next step on the 4/8 scale (beyond --s6) */
   padding: 48px;
   display: flex;
   flex-direction: column;
 }
 
 /* ---------- header ---------- */
-.hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.hd { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s5); }
 .hd-main { min-width: 0; }
-.hd-title { font-size: 58px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.16; }
-.hd-sub { font-family: var(--font-mono); font-size: 17px; color: var(--muted); margin-top: 10px; }
-.hd-chip { flex: none; margin-top: 8px; }
+.hd-title {
+  font-family: var(--font-display);
+  font-size: 66px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05;
+  /* padding absorbs the inline glyph extent (Bricolage A+D > line box);
+     negative margin keeps the header at its baseline height */
+  padding-bottom: 6px; margin-bottom: -6px;
+}
+.hd-sub { font-family: var(--font-mono); font-size: 17px; color: var(--muted); margin-top: var(--s2); }
+.hd-chip { flex: none; margin-top: var(--s2); }
+
+/* delight: hand-drawn dotted underline on the title accent word
+   (painted inside the em box — no padding, so no scroll overflow) */
+.hd-title .acc {
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 5px, transparent 7px 12px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, currentColor 40%, transparent) 0 2px, transparent 4px 14px);
+  background-size: 100% 3px;
+  background-position: 0 100%, 5px calc(100% - 4px);
+  background-repeat: no-repeat;
+}
 
 /* ---------- section band + card grid ---------- */
-.sec { margin-top: 26px; display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.sec { margin-top: var(--s5); display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.sec-head { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
 .sec-label { font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .sec-kick { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; min-height: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); flex: 1; min-height: 0; }
 
 /* ---------- card ---------- */
 .card {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: var(--bw) solid var(--line);
   border-radius: var(--r-card);
   padding: 20px 22px;
   display: flex; flex-direction: column;
   min-height: 278px;
 }
-.c-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.c-name { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.c-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+.c-name {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.15;
+}
 .c-num { font-family: var(--font-mono); font-size: 14px; color: var(--muted); flex: none; }
-.c-tag { font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; margin-top: 5px; }
-.c-viz { flex: 1; margin: 16px 0 12px; min-height: 0; }
+.c-tag { font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; margin-top: var(--s1); }
+.c-viz { flex: 1; margin: var(--s4) 0 var(--s3); min-height: 0; }
 .c-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
   font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted);
 }
 .c-arr { display: inline-flex; transform: rotate(45deg); color: var(--muted); }
@@ -47,13 +68,19 @@
 /* ---------- page footer ---------- */
 .ft {
   display: flex; justify-content: space-between; gap: 20px;
-  font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-top: 26px;
+  font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-top: var(--s5);
 }
 
 /* ---------- fit shared visuals to the card column ---------- */
 .c-viz .v-dots .v-side { flex-wrap: wrap; align-content: center; }
 .c-viz .v-dots .v-cell { width: 14px; height: 14px; border-radius: 4px; }
-.c-viz .v-bars { padding-right: 48px; } /* room for bar end-notes */
+/* cream accents are saturated: stack pills read as tinted chips with ink text
+   (solid dark pills keep white-on-dark text) */
+.c-viz .v-stack .pill.t1 { background: color-mix(in srgb, var(--a1) 22%, var(--surface)); color: var(--ink); }
+.c-viz .v-stack .pill.t2 { background: color-mix(in srgb, var(--a2) 22%, var(--surface)); color: var(--ink); }
+.c-viz .v-stack .pill.t3 { background: color-mix(in srgb, var(--a3) 22%, var(--surface)); color: var(--ink); }
+.c-viz .v-stack .pill.t4 { background: color-mix(in srgb, var(--a4) 22%, var(--surface)); color: var(--ink); }
+.c-viz .v-stack .pill.t5 { background: color-mix(in srgb, var(--a5) 22%, var(--surface)); color: var(--ink); }
 .c-viz .v-fill:not(.dark):not(.a1):not(.a2):not(.a3):not(.a4):not(.a5) {
   background: color-mix(in srgb, var(--ink) 22%, var(--surface));
 }

@@ -1,0 +1,107 @@
+{
+  "template": "bento",
+  "size": { "w": 1080, "h": 1350 },
+  "palette": "cream",
+  "header": {
+    "title": "The [[agent stack]], measured",
+    "subtitle": "the whole stack on one screen"
+  },
+  "tiles": [
+    {
+      "w": 2,
+      "title": "Token burn",
+      "big": "$4.12",
+      "bigSub": "per day · v13",
+      "visual": {
+        "type": "bars",
+        "rows": [
+          { "label": "prompt", "value": 100, "tone": "dark" },
+          { "label": "retrieve", "value": 32, "tone": "a1", "note": "442ms" },
+          { "label": "model", "value": 58, "tone": "a2", "note": "597ms" }
+        ]
+      }
+    },
+    {
+      "title": "Cache hit",
+      "big": "71%",
+      "bigSub": "last 24h",
+      "visual": { "type": "dots", "cols": 6, "total": 18, "pass": 13, "fail": [4], "tag": "kv" }
+    },
+    {
+      "w": 2,
+      "title": "Tool surface",
+      "visual": {
+        "type": "hub",
+        "center": { "label": "Agent" },
+        "spokes": [
+          { "label": "db", "icon": "database", "x": 15, "y": 25 },
+          { "label": "shell", "icon": "terminal", "x": 15, "y": 75 },
+          { "label": "web", "icon": "globe", "x": 85, "y": 25 },
+          { "label": "files", "icon": "file", "x": 85, "y": 75 }
+        ]
+      }
+    },
+    {
+      "title": "Guardrail",
+      "visual": {
+        "type": "compare",
+        "items": [
+          { "label": "PII scan", "ok": true },
+          { "label": "jailbreak", "ok": true },
+          { "label": "secrets", "ok": false }
+        ]
+      }
+    },
+    {
+      "h": 2,
+      "title": "Context load",
+      "big": "8.2k",
+      "bigSub": "of 128k",
+      "visual": {
+        "type": "stack",
+        "items": [
+          { "label": "system", "tone": 1 },
+          { "label": "history", "tone": 3 },
+          { "label": "docs", "tone": 2 },
+          { "label": "tools", "tone": "td" }
+        ]
+      }
+    },
+    {
+      "title": "Latency",
+      "big": "1.9s",
+      "bigSub": "p50 end-to-end",
+      "visual": {
+        "type": "iconrow",
+        "items": [
+          { "icon": "bolt", "label": "prefill 240ms" },
+          { "icon": "clock", "label": "decode 1.4s" },
+          { "icon": "database", "label": "fetch 260ms" }
+        ]
+      }
+    },
+    {
+      "h": 2,
+      "title": "Eval pass",
+      "big": "19",
+      "bigSub": "of 32 · +3 this wk",
+      "visual": { "type": "dots", "cols": 8, "total": 32, "pass": 19, "fail": [21] }
+    },
+    {
+      "title": "Uptime",
+      "big": "99.9%",
+      "bigSub": "30 days",
+      "visual": {
+        "type": "compare",
+        "items": [
+          { "label": "api", "ok": true },
+          { "label": "stream", "ok": true }
+        ]
+      }
+    }
+  ],
+  "footer": {
+    "left": "tokens · tools · evals · uptime",
+    "right": "@undefinedKi"
+  }
+}
