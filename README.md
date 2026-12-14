@@ -185,13 +185,13 @@ Make an infographic: "AI Engineering in 9 concepts" style, topic: RAG in 5 conce
 What the agent does (the workflow in [SKILL.md](SKILL.md)):
 
 1. Picks the `concept-grid` template (sectioned cards, 3×N educational grid).
-2. Writes `content.json` per [references/schema-guide.md](references/schema-guide.md) — char budgets are enforced, not advisory.
-3. `node scripts/validate.mjs content.json` until it exits 0.
-4. `node scripts/render.mjs content.json -o out.png`
-5. `node scripts/overflow-check.mjs content.json` — exit 1 means clipped text; the agent shortens the JSON and re-renders.
+2. Creates `infographics/rag-in-5-concepts/` and writes `content.json` in it, per [references/schema-guide.md](references/schema-guide.md) — char budgets are enforced, not advisory.
+3. `node scripts/validate.mjs infographics/rag-in-5-concepts/content.json` until it exits 0.
+4. `node scripts/render.mjs infographics/rag-in-5-concepts/content.json`
+5. `node scripts/overflow-check.mjs infographics/rag-in-5-concepts/content.json` — exit 1 means clipped text; the agent shortens the JSON and re-renders.
 6. Visual QA against `templates/concept-grid/preview.png` (max 2 rounds), then hands you the PNG.
 
-The result lands at `out.png`. Want different words? Same spec, new copy, re-render costs seconds.
+The result lands at `infographics/<slug>/render.png`, with `content.json` and the render report beside it — one folder per infographic, nothing scattered in your repo root. Want different words? Same spec, new copy, re-render costs seconds.
 
 ## Templates
 

@@ -7,6 +7,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 FAILS=0
+SMOKE_OUT="$(mktemp -d "${TMPDIR:-/tmp}/infographics-smoke.XXXXXX")"
+trap 'rm -rf "$SMOKE_OUT"' EXIT
 
 if [ ! -d node_modules ]; then
   echo "smoke: installing deps (npm install --no-audit --no-fund)"
@@ -22,7 +24,6 @@ else
 fi
 
 echo "== templates =="
-mkdir -p out
 for dir in templates/*/; do
   name="$(basename "$dir")"
   [ "$name" = "_base" ] && continue
@@ -34,7 +35,7 @@ for dir in templates/*/; do
     FAILS=$((FAILS + 1))
     continue
   fi
-  if ! out="$(node scripts/render.mjs "$dir/example.json" -o "out/smoke-$name.png" --scale 1 2>&1)"; then
+  if ! out="$(node scripts/render.mjs "$dir/example.json" -o "$SMOKE_OUT/smoke-$name.png" --scale 1 2>&1)"; then
     echo "FAIL $name (render)"
     printf '%s\n' "$out" | head -5
     FAILS=$((FAILS + 1))

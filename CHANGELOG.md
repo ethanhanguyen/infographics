@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Organized outputs around the user's project instead of scattering files in the
+  repo root. The skill workflow now creates one run dir per deliverable —
+  `infographics/<slug>/` holding `content.json`, `render.png` and
+  `render.report.json`. `render.mjs` without `-o` writes `render.png` beside
+  `content.json` when invoked on a file named `content.json`; any other input
+  name gets an ad-hoc `infographics/<title-slug>/` dir (with a `-2`, `-3` suffix
+  on collision) containing a content snapshot. Smoke tests now render into a
+  temp dir instead of `out/`.
+
 ### Fixed
 
 - `loop` visual: ring, center and steps now share one square `.v-ringbox` (sized by the

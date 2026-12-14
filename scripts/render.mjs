@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /* render.mjs — content.json -> PNG via a template. SKILL.md workflow step 4. */
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   fail, reportFailure, takeValue, resolveTemplateDir,
   assembleHtml, launch, buildPage, closeBrowser, cleanupTmp,
 } from "./lib.mjs";
 
-const USAGE = "usage: node scripts/render.mjs content.json [-o out.png] [--scale 2] [--template-dir path]";
+const USAGE = "usage: node scripts/render.mjs content.json [-o out.png] [--scale 2] [--template-dir path]\n"
+  + "  without -o: content.json named content.json -> render.png beside it;\n"
+  + "  otherwise -> infographics/<slug>/ (content.json snapshot + render.png + report)";
 
 function parseArgs(argv) {
   let contentPath = null;
@@ -60,6 +62,35 @@ function canvasSize(content) {
   };
 }
 
+function slugify(s, fallback) {
+  const slug = String(s || "")
+    .replace(/\[\[|\]\]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40)
+    .replace(/^-+|-+$/g, "");
+  return slug || fallback;
+}
+
+// Default output resolution when -o is absent.
+function defaultOut(content, contentPath) {
+  const absContent = path.resolve(contentPath);
+  if (path.basename(absContent) === "content.json") {
+    // Run-dir mode: the caller set up infographics/<slug>/ with content.json in it.
+    return path.join(path.dirname(absContent), "render.png");
+  }
+  // Ad-hoc mode: organize into infographics/<slug>/ under cwd, snapshot content.json.
+  const template = content && content.template ? String(content.template) : "infographic";
+  const slug = slugify(content && content.title, template);
+  const root = path.resolve("infographics");
+  let dir = path.join(root, slug);
+  for (let n = 2; existsSync(dir); n++) dir = path.join(root, `${slug}-${n}`);
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(absContent, path.join(dir, "content.json"));
+  return path.join(dir, "render.png");
+}
+
 async function main() {
   const { contentPath, out, scale, templateDir } = parseArgs(process.argv.slice(2));
   const t0 = Date.now();
@@ -68,7 +99,7 @@ async function main() {
   const dir = resolveTemplateDir(content, templateDir);
   const { w, h } = canvasSize(content);
 
-  const outAbs = path.resolve(out || "out.png");
+  const outAbs = path.resolve(out || defaultOut(content, contentPath));
   mkdirSync(path.dirname(outAbs), { recursive: true });
 
   const htmlPath = assembleHtml(dir, content);

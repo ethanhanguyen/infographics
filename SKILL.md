@@ -33,36 +33,38 @@ unless following the custom-template path.
    - `tier-table` — graded rows of icon cells (S/A/B/C boards, ≤ 6 rows)
    - `roadmap` — phased timeline slide (2–5 phases, landscape)
    - `custom` — new style from a reference image (step 6b of `references/new-templates.md`)
-2. **Write `content.json`** in the working dir. Follow `references/schema-guide.md`
-   field-by-field. Respect char budgets — they are enforced, not advisory.
+2. **Create a run dir and write `content.json`** in it: `mkdir -p infographics/<slug>`
+   (`<slug>` = short topic slug, e.g. `rust-vs-go`; append `-2`, `-3` if the dir exists).
+   Follow `references/schema-guide.md` field-by-field. Respect char budgets — they are enforced, not advisory.
 3. **Validate** (repeat until exit 0):
    ```bash
-   node scripts/validate.mjs content.json
+   node scripts/validate.mjs infographics/<slug>/content.json
    ```
-4. **Render**:
+4. **Render** (defaults to `render.png` + `render.report.json` beside `content.json`):
    ```bash
-   node scripts/render.mjs content.json -o out.png
+   node scripts/render.mjs infographics/<slug>/content.json
    ```
    First run: `npm install` in the skill dir (installs puppeteer-core, no browser
    download — uses system Chrome). If no browser found, run `node scripts/doctor.mjs`.
 5. **Overflow check** (mandatory, every render):
    ```bash
-   node scripts/overflow-check.mjs content.json
+   node scripts/overflow-check.mjs infographics/<slug>/content.json
    ```
    Exit 1 = clipped text. Fix by shortening content, never by editing CSS.
 6. **Audit** (machine quality gate):
    ```bash
-   node scripts/audit.mjs content.json
+   node scripts/audit.mjs infographics/<slug>/content.json
    ```
    Checks collisions, alignment, contrast, margins, anchors. Fix reported items
    by adjusting `content.json` (or report a template bug if the layout itself
-   is wrong). Then visual QA (if you can view images): open `out.png`, compare
-   against `templates/<name>/preview.png` for spacing/hierarchy/tone. Fix
-   content.json → re-render → re-audit. **MAX 2 critique rounds**, then deliver
-   the best render and note defects. Without vision: rely on step 5 exit code
-   plus the audit output.
-7. **Deliver**: absolute PNG path + one line on what to tweak. Offer a copy-edit
-   variant (same spec, new words) — re-render costs seconds.
+   is wrong). Then visual QA (if you can view images): open
+   `infographics/<slug>/render.png`, compare against `templates/<name>/preview.png`
+   for spacing/hierarchy/tone. Fix content.json → re-render → re-audit. **MAX 2
+   critique rounds**, then deliver the best render and note defects. Without
+   vision: rely on step 5 exit code plus the audit output.
+7. **Deliver**: absolute path of `infographics/<slug>/render.png` + one line on
+   what to tweak. Offer a copy-edit variant (same spec, new words) — re-render
+   costs seconds.
 
 ## Rules
 
