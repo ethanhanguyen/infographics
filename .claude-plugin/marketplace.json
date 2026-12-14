@@ -1,0 +1,16 @@
+{
+  "name": "infographics",
+  "owner": {
+    "name": "ethanhanguyen",
+    "url": "https://github.com/ethanhanguyen"
+  },
+  "plugins": [
+    {
+      "name": "infographics",
+      "source": "./",
+      "description": "Deterministic, text-perfect infographics for AI agents",
+      "category": "skills",
+      "strict": false
+    }
+  ]
+}

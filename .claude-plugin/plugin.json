@@ -1,0 +1,9 @@
+{
+  "name": "infographics",
+  "description": "Deterministic, text-perfect infographics for AI agents — JSON content spec → headless-Chrome-rendered PNG via design-locked templates.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Infographics contributors"
+  },
+  "license": "MIT"
+}
