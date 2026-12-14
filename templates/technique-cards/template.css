@@ -72,7 +72,7 @@
 /* ---------- page footer ---------- */
 .tc-foot {
   display: flex; justify-content: space-between; gap: 20px;
-  font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: var(--s4);
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted-strong); margin-top: var(--s4);
 }
 
 /* ---------- compact shared visuals for the 108px strip ---------- */
@@ -90,3 +90,10 @@
 .tc-viz .v-hub .v-spoke svg { width: 13px; height: 13px; }
 .tc-viz .v-fill:not(.dark):not(.a1):not(.a2):not(.a3):not(.a4):not(.a5) { background: var(--dark); }
 .tc-viz .v-dots .v-cell { width: 12px; height: 12px; }
+/* compare was never sized for the 108px strip — compact it like the other blocks */
+.tc-viz .v-compare { gap: 6px; }
+.tc-viz .v-compare .v-item { padding: 5px 10px; font-size: 12.5px; }
+.tc-viz .v-compare .v-badge { width: 18px; height: 18px; }
+.tc-viz .v-compare .v-badge svg { width: 11px; height: 11px; }
+/* tinted card backgrounds drop muted below 4.5:1 — loop captions need the stronger token */
+.tc-viz .v-num small { color: var(--muted-strong); }

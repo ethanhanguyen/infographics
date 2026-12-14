@@ -63,7 +63,7 @@
     const ring = `<div class="v-ring" style="width:${v.ring || 62}%;aspect-ratio:1"></div>`;
     const steps = (v.steps || []).map((s) =>
       `<div class="v-step" style="left:${s.x}%;top:${s.y}%;transform:translate(-50%,-13px)"><span class="b"></span><span data-text>${esc(s.label)}</span></div>`).join("");
-    const ctr = v.center ? `<div class="v-num">${esc(v.center.big || "")}<small data-text>${esc(v.center.small || "")}</small></div>` : "";
+    const ctr = v.center ? `<div class="v-num">${esc(v.center.big || "")}${v.center.small ? `<small data-text>${esc(v.center.small)}</small>` : ""}</div>` : "";
     return `<div class="v-loop"><div class="v-ringbox">${ring}${ctr}${steps}</div></div>`;
   };
 
