@@ -15,7 +15,7 @@ templates/<name>/
 ```
 
 Shared machinery lives in `templates/_base/`: [`tokens.css`](../templates/_base/tokens.css)
-(palette + type tokens), [`visuals.mjs`](../templates/_base/visuals.mjs) (the 9 visual blocks),
+(palette + type tokens), [`visuals.mjs`](../templates/_base/visuals.mjs) (the 12 visual blocks),
 [`icons.mjs`](../templates/_base/icons.mjs) (the icon set). Never copy them into your template —
 link or let the bundle include them.
 

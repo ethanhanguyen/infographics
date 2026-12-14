@@ -7,6 +7,10 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 [![Agent Skill](https://img.shields.io/badge/agent_skill-agentskills.io_spec-8b7fd4)](https://agentskills.io)
 
+<a href="examples/preview-concept-grid.png"><img src="examples/preview-concept-grid.png" alt="Infographic rendered end-to-end by the skill" width="100%"></a>
+
+<p align="center"><sub><i>Rendered end-to-end by the skill from one prompt — content JSON + template, no design tool.</i></sub></p>
+
 <!--  -->
 
 An [Agent Skill](SKILL.md) that turns a topic prompt into a publication-ready infographic PNG.
@@ -30,17 +34,119 @@ polished infographics but behind their own editor and accounts.
 infographics keeps everything local and free. Content lives in JSON, design lives in templates,
 and the PNG is rendered by the same engine that renders web pages — so the words are simply correct.
 
-## Rendered entirely by the skill
+## Gallery
+
+Real renders from the included templates — not mockups. Expand a cell to see the exact `content.json` each prompt produced.
 
 <table>
   <tr>
-    <td width="32%"><img src="examples/preview-concept-grid.png" alt="concept-grid template render" width="100%"></td>
-    <td width="32%"><img src="examples/preview-technique-cards.png" alt="technique-cards template render" width="100%"></td>
-    <td width="32%"><img src="examples/preview-tier-table.png" alt="tier-table template render" width="100%"></td>
+    <td width="33%" align="center">
+      <a href="examples/preview-concept-grid.png"><img src="examples/preview-concept-grid.png" width="300" alt="concept-grid template output"></a>
+      <br><sub><b>concept-grid</b> — sectioned concept cards</sub><br>
+      <sub>Prompt: <i>"Make an infographic: AI Engineering in 9 concepts"</i></sub><br>
+      <details><summary><sub>view the exact content.json</sub></summary><pre>
+{
+  "template": "concept-grid",
+  "palette": "cream",
+  "header": { "title": "AI Engineering in [[9 concepts]]",
+              "subtitle": "The model is one part. The work is everything around it." },
+  "sections": [{ "label": "KNOWLEDGE", "tone": 1, "cards": [{
+    "num": "01", "title": "Context engineering",
+    "tag": "what the model sees", "foot": "PICK / ORDER",
+    "visual": { "type": "stack", "items": [
+      { "label": "instructions", "tone": 1 },
+      { "label": "history", "tone": 3 },
+      { "label": "docs", "tone": 2 }, … ] } }] …</pre>
+      <sub>Full spec: <a href="templates/concept-grid/example.json">templates/concept-grid/example.json</a></sub></details>
+    </td>
+    <td width="33%" align="center">
+      <a href="examples/preview-technique-cards.png"><img src="examples/preview-technique-cards.png" width="300" alt="technique-cards template output"></a>
+      <br><sub><b>technique-cards</b> — dense numbered panels with captions</sub><br>
+      <sub>Prompt: <i>"Turn these 15 fine-tuning techniques into a reference chart"</i></sub><br>
+      <details><summary><sub>view the exact content.json</sub></summary><pre>
+{
+  "template": "technique-cards",
+  "palette": "paper",
+  "header": { "title": "15 [[LLM Fine-Tuning]] Techniques",
+              "legend": [{ "label": "Frozen", "tone": 3 },
+                         { "label": "Trainable", "tone": 2 }] },
+  "sections": [{ "label": "PEFT", "tone": 1, "cards": [{
+    "title": "LoRA", "chip": "PEFT",
+    "visual": { "type": "flow", "dir": "col", "nodes": [
+      { "label": "W (frozen) → B·A", "shape": "rect" },
+      { "label": "merge → h", "shape": "pill" } ] },
+    "caption": "Freezes W and learns a low-rank update BA; merges back in with zero added latency." } }] …</pre>
+      <sub>Full spec: <a href="templates/technique-cards/example.json">templates/technique-cards/example.json</a></sub></details>
+    </td>
+    <td width="33%" align="center">
+      <a href="examples/preview-tier-table.png"><img src="examples/preview-tier-table.png" width="300" alt="tier-table template output"></a>
+      <br><sub><b>tier-table</b> — graded tier board (S/A/B/C)</sub><br>
+      <sub>Prompt: <i>"Rank these moats S/A/B/C for an AI product"</i></sub><br>
+      <details><summary><sub>view the exact content.json</sub></summary><pre>
+{
+  "template": "tier-table",
+  "palette": "slate",
+  "header": { "title": "What actually compounds",
+              "subtitle": "Moat audit of an AI product" },
+  "tiers": [{ "grade": "S", "color": "#F26B5E", "cells": [
+      { "label": "Brand", "icon": "award", "mark": "up", "checked": true },
+      { "label": "Distribution", "icon": "truck", "mark": "up" },
+      { "label": "Proprietary data", "icon": "database", "mark": "up" },
+      { "label": "Scarce assets", "icon": "diamond", "mark": "up" } ] }] …</pre>
+      <sub>Full spec: <a href="templates/tier-table/example.json">templates/tier-table/example.json</a></sub></details>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <a href="examples/preview-bento.png"><img src="examples/preview-bento.png" width="300" alt="bento template output"></a>
+      <br><sub><b>bento</b> — mixed-tile metrics dashboard</sub><br>
+      <sub>Prompt: <i>"Show our agent stack: tokens, cache, guardrails, evals"</i></sub><br>
+      <details><summary><sub>view the exact content.json</sub></summary><pre>
+{
+  "template": "bento",
+  "palette": "cream",
+  "header": { "title": "The [[agent stack]], measured",
+              "subtitle": "the whole stack on one screen" },
+  "tiles": [{ "w": 2, "title": "Token burn", "big": "$4.12",
+              "bigSub": "per day · v13",
+              "visual": { "type": "bars", "rows": [
+                { "label": "prompt", "value": 100, "tone": "dark" },
+                { "label": "retrieve", "value": 32, "tone": "a1",
+                  "note": "442ms" }, … ] } }, …</pre>
+      <sub>Full spec: <a href="templates/bento/example.json">templates/bento/example.json</a></sub></details>
+    </td>
+    <td width="33%" align="center">
+      <a href="examples/preview-compare.png"><img src="examples/preview-compare.png" width="300" alt="compare template output"></a>
+      <br><sub><b>compare</b> — versus board with verdict</sub><br>
+      <sub>Prompt: <i>"When do I reach for RAG vs fine-tuning?"</i></sub><br>
+      <details><summary><sub>view the exact content.json</sub></summary><pre>
+{
+  "template": "compare",
+  "palette": "paper",
+  "header": { "title": "[[RAG]] vs [[Fine-tuning]]",
+              "subtitle": "when to reach for which" },
+  "versus": { "left": { "name": "RAG", "tone": 3, "points": [
+                { "label": "fresh data", "note": "live" },
+                { "label": "cheap to add", "note": "$" }, … ] }, …</pre>
+      <sub>Full spec: <a href="templates/compare/example.json">templates/compare/example.json</a></sub></details>
+    </td>
+    <td width="33%" align="center">
+      <a href="examples/preview-roadmap.png"><img src="examples/preview-roadmap.png" width="300" alt="roadmap template output"></a>
+      <br><sub><b>roadmap</b> — phased timeline (slide format)</sub><br>
+      <sub>Prompt: <i>"Plan our path from prototype to production"</i></sub><br>
+      <details><summary><sub>view the exact content.json</sub></summary><pre>
+{
+  "template": "roadmap",
+  "palette": "slate",
+  "size": { "w": 1920, "h": 1080 },
+  "header": { "title": "From [[prototype]] to [[production]]",
+              "subtitle": "an 11-week path that survives contact with users" },
+  "phases": [{ "label": "Prototype", "date": "wk 1-2", "tone": 3,
+               "items": [{ "label": "prompt + vibe eval", "icon": "sparkles" }, … ] }, …</pre>
+      <sub>Full spec: <a href="templates/roadmap/example.json">templates/roadmap/example.json</a></sub></details>
+    </td>
   </tr>
 </table>
-
-<p><sub>Real renders from the included templates — not mockups.</sub></p>
 
 ## Install
 
@@ -200,5 +306,9 @@ good first contributions. Bug reports: open an issue with the failing `content.j
 ## License
 
 [MIT](LICENSE). Fonts under `assets/fonts/` ship under the SIL Open Font License (see `assets/fonts/OFL.txt`).
+
+## Credits
+
+Built by [SpeedAI LLC](https://github.com/ethanhanguyen). Icon set and templates are original work (MIT).
 
 If this saved you an hour, a star helps other agents — and their humans — find it.

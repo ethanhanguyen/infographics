@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+Quality gate + design polish + gallery.
+
+### Added
+
+- `audit.mjs` — machine quality gate rendered pages must pass: text clipping,
+  out-of-canvas elements, element collisions, row/column alignment, contrast ≥4.5:1,
+  minimum font size, canvas margin ratio, and one-visual-anchor-per-card. Waivers via
+  `data-bleed` / `data-overlap="ok"` / `data-visual="none"` / `data-margin-ratio`.
+- `golden.mjs` — perceptual-hash golden renders (`render` / `check` / `accept`) so
+  visual drift fails CI and intentional changes are explicit.
+- CI gate (`gallery.yml`): validate → render → overflow → audit → golden on every PR,
+  plus automatic gallery-preview commit-back on main.
+- Display typeface: Bricolage Grotesque (SIL OFL) as `--font-display`; spacing scale
+  tokens `--s1…--s6`; refined borders/radius rhythm.
+- Visual punch criteria codified in `references/style-guide.md` (automated checks marked).
+- Three new templates: `bento` (mixed-tile metrics dashboard), `compare` (versus board
+  with verdict band), `roadmap` (phased timeline, 1920×1080 slide format).
+- Three new visual blocks: `timeline`, `vs`, `quadrant` (12 total).
+
+### Fixed
+
+- 73 audit violations across the three launch templates: muted/accent contrast on cream
+  (38), tinted-chip pills, bar value notes clipped 41px, note/pill collision, loop-step
+  seating, uneven grid rows, hub spoke overlaps.
+- Roadmap phase columns: capped card height so 2-item phases don't float in dead space.
+
 ## [0.1.0] - 2026-12-13
 
 Initial public release.

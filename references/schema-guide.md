@@ -19,12 +19,15 @@ On failure, each error line carries `{field, error, fix}`. Read the `fix`, edit 
 
 | Field | Type | Required | Limits | Notes |
 |---|---|---|---|---|
-| `template` | string | **yes** | — | `concept-grid` \| `technique-cards` \| `tier-table` \| `custom` |
+| `template` | string | **yes** | — | `concept-grid` \| `technique-cards` \| `tier-table` \| `bento` \| `compare` \| `roadmap` \| `custom` |
 | `size` | object | no | `w` 320–4000, `h` 320–6000 | Canvas px. See [§Sizes](#sizes) |
 | `palette` | string or object | no | — | `cream` \| `paper` \| `slate`, or a custom object. See [§Palettes](#palettes) |
 | `header` | object | **yes** | — | See [§Header](#header) |
 | `sections` | array | no | 1–6 items | Used by `concept-grid` and `technique-cards`. See [§Sections & cards](#sections--cards) |
 | `tiers` | array | no | ≤ 6 items | Used by `tier-table` only. See [§Tiers](#tiers-tier-table-only) |
+| `tiles` | array | no | 2–8 items | Used by `bento` only. See [§Tiles](#tiles-bento-only) |
+| `versus` | object | no | — | Used by `compare` only. See [§Versus](#versus-compare-only) |
+| `phases` | array | no | 2–5 items | Used by `roadmap` only. See [§Phases](#phases-roadmap-only) |
 | `footer` | object | no | — | `{ left, right }`. See [§Footer](#footer) |
 
 `template` and `header` are the only required fields; everything else is optional and each
@@ -64,8 +67,9 @@ Used by `concept-grid` and `technique-cards`. One section = one labeled band of 
 ## Visual blocks
 
 Every visual block is rendered by `templates/_base/visuals.mjs` (`window.VISUALS[type](v)` —
-see [`../templates/_base/visuals.mjs`](../templates/_base/visuals.mjs)). There are **nine types**:
-`stack`, `scatter`, `flow`, `hub`, `loop`, `bars`, `dots`, `compare`, `iconrow`.
+see [`../templates/_base/visuals.mjs`](../templates/_base/visuals.mjs)). There are **twelve types**:
+`stack`, `scatter`, `flow`, `hub`, `loop`, `bars`, `dots`, `compare`, `iconrow`, `timeline`,
+`vs`, `quadrant`.
 
 Rule of thumb: numbers and units belong in visual data (`bars` `note`, `dots` `score`),
 not in free text.
@@ -244,6 +248,71 @@ Icon + label pairs in a row — capability strips, prerequisites.
   ] }
 ```
 
+### `timeline`
+
+Horizontal axis with evenly spaced milestone dots; labels alternate above/below the line —
+phases, release steps, maturity ladders.
+
+| Field | Type | Notes |
+|---|---|---|
+| `items` | array | 2–6 items, each `{ label, date?, sub?, tone? }` |
+| `items[].label` | string ≤ 16 | Required |
+| `items[].date` | string ≤ 10 | Mono caption above the label |
+| `items[].sub` | string ≤ 14 | Mono caption under the label |
+| `items[].tone` | int 1–5 | Dot fill |
+
+```json
+{ "type": "timeline",
+  "items": [
+    { "label": "Prototype", "date": "wk 1-2", "tone": 3 },
+    { "label": "Pilot", "date": "wk 3-6", "tone": 4 },
+    { "label": "Harden", "date": "wk 7-10", "tone": 2 },
+    { "label": "Ship", "date": "wk 11+", "tone": 1 }
+  ] }
+```
+
+### `vs`
+
+Two mirrored columns around a center rule with a "VS" badge — head-to-head comparisons.
+
+| Field | Type | Notes |
+|---|---|---|
+| `left` / `right` | object | Each: `{ title, tone?, points }` |
+| `*.title` | string ≤ 16 | Required; tone underline under the title |
+| `*.points` | array | 2–5 points, each `{ label, note? }` |
+| `*.points[].label` | string ≤ 22 | Required |
+| `*.points[].note` | string ≤ 14 | Mono value beside the label |
+
+Left column reads right-aligned, right column left-aligned — the classic versus layout.
+
+```json
+{ "type": "vs",
+  "left": { "title": "RAG", "tone": 3,
+    "points": [{ "label": "fresh data", "note": "live" }, { "label": "no retraining" }] },
+  "right": { "title": "SFT", "tone": 1,
+    "points": [{ "label": "low latency", "note": "-40%" }, { "label": "needs GPUs" }] } }
+```
+
+### `quadrant`
+
+2×2 grid with plotted dots — trade-off maps, positioning charts.
+
+| Field | Type | Notes |
+|---|---|---|
+| `axes` | object | `{ x: {low, high}, y: {low, high} }` — labels ≤ 10 chars, drawn on the edges |
+| `items` | array | 2–8 items, each `{ label, x, y, tone? }` |
+| `items[].x / .y` | number 0–100 | Percent coords inside the plot |
+| `items[].label` | string ≤ 18 | Mono label beside the dot |
+
+```json
+{ "type": "quadrant",
+  "axes": { "x": { "low": "slow", "high": "fast" }, "y": { "low": "cheap", "high": "pricey" } },
+  "items": [
+    { "label": "rerank", "x": 72, "y": 30, "tone": 3 },
+    { "label": "finetune", "x": 30, "y": 78, "tone": 1 }
+  ] }
+```
+
 ## Icons
 
 Icons are hand-authored strokes in [`templates/_base/icons.mjs`](../templates/_base/icons.mjs)
@@ -284,6 +353,82 @@ else by name.
       ] },
     { "grade": "B", "color": "#8a8878",
       "cells": [ { "label": "long prompts", "icon": "file" } ] }
+  ] }
+```
+
+## Tiles (bento only)
+
+Mixed-size tile dashboard on a 3×4 grid — one-screen status boards, metric summaries.
+Grid flows dense: `w: 2` spans two columns, `h: 2` spans two rows; with a spread of
+1×1 / 2×1 / 1×2 tiles the 12 cells fill without holes (count spans: they must sum to 12).
+Palette default `cream`, canvas 1080×1350.
+
+| Field | Type | Max | Notes |
+|---|---|---|---|
+| `tiles[]` | array | 2–8 | One object per tile |
+| `tile.w` / `tile.h` | int | 1–2 | Column / row span (default 1) |
+| `tile.title` | string | 24 | Required |
+| `tile.big` | string | 8 | Hero figure, e.g. `$4.12` — 44px display |
+| `tile.bigSub` | string | 20 | Mono caption under `big` |
+| `tile.tag` | string | 28 | Mono accent line under the title |
+| `tile.visual` | object | — | `{ type: "...", ... }` — see [§Visual blocks](#visual-blocks) |
+| `tile.foot` | string | 24 | Mono footer pinned to the tile bottom |
+
+```json
+{ "tiles": [
+    { "w": 2, "title": "Token burn", "big": "$4.12", "bigSub": "per day · v13",
+      "visual": { "type": "bars", "rows": [{ "label": "prompt", "value": 100, "tone": "dark" }] } },
+    { "h": 2, "title": "Context load", "big": "8.2k", "bigSub": "of 128k",
+      "visual": { "type": "stack", "items": [{ "label": "system", "tone": 1 }] } }
+  ] }
+```
+
+## Versus (compare only)
+
+Two-column face-off board — technology A vs B, approach vs approach.
+Palette default `paper`, canvas 1080×1350.
+
+| Field | Type | Max | Notes |
+|---|---|---|---|
+| `versus.left` / `versus.right` | object | — | Required. Each: `{ name, tone?, points }` |
+| `*.name` | string | 16 | Required; 22px display + tone underline |
+| `*.tone` | int | 1–5 | Underline color per side |
+| `*.points` | array | 3–6 | Rows: label 15px/600 + mono note |
+| `*.points[].label` | string | 22 | Required |
+| `*.points[].note` | string | 14 | Mono value beside the label |
+| `versus.verdict` | string | 60 | One-line take in the full-width dark band |
+
+```json
+{ "versus": {
+    "left": { "name": "RAG", "tone": 3,
+      "points": [{ "label": "fresh data", "note": "live" }] },
+    "right": { "name": "Fine-tuning", "tone": 1,
+      "points": [{ "label": "low latency", "note": "-40%" }] },
+    "verdict": "RAG for knowledge, fine-tuning for behavior — ship both" } }
+```
+
+## Phases (roadmap only)
+
+Phased timeline slide — prototype-to-production plans, launch plans.
+Palette default `slate` (dark), landscape canvas 1920×1080. Phases plot on the big header
+timeline AND render as one light card column each.
+
+| Field | Type | Max | Notes |
+|---|---|---|---|
+| `phases[]` | array | 2–5 | One object per phase, in order |
+| `phase.label` | string | 18 | Required; also the timeline milestone label |
+| `phase.date` | string | 10 | Mono range, e.g. `wk 1-2` |
+| `phase.tone` | int | 1–5 | Timeline dot + card top border |
+| `phase.items` | array | ≤ 4 | Rows: icon + label |
+| `phase.items[].label` | string | 22 | Required |
+| `phase.items[].icon` | string | — | Name from [§Icons](#icons) |
+
+```json
+{ "phases": [
+    { "label": "Prototype", "date": "wk 1-2", "tone": 3,
+      "items": [{ "label": "prompt + vibe eval", "icon": "sparkles" }] },
+    { "label": "Production", "date": "wk 11+", "tone": 1,
+      "items": [{ "label": "evals in CI", "icon": "check" }] }
   ] }
 ```
 

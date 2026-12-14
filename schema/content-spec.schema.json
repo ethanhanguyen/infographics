@@ -7,7 +7,7 @@
   "properties": {
     "template": {
       "type": "string",
-      "enum": ["concept-grid", "technique-cards", "tier-table", "custom"],
+      "enum": ["concept-grid", "technique-cards", "tier-table", "bento", "compare", "roadmap", "custom"],
       "description": "Which template renders this content. 'custom' = agent authors template in a temp dir following references/new-templates.md."
     },
     "size": {
@@ -85,7 +85,7 @@
                   "properties": {
                     "type": {
                       "type": "string",
-                      "enum": ["stack", "scatter", "flow", "hub", "loop", "bars", "dots", "compare", "iconrow"]
+                      "enum": ["stack", "scatter", "flow", "hub", "loop", "bars", "dots", "compare", "iconrow", "timeline", "vs", "quadrant"]
                     }
                   },
                   "description": "Shape depends on type — see references/schema-guide.md for per-type fields."
@@ -117,6 +117,113 @@
                 "icon": { "type": "string", "description": "Icon name from assets/icons.mjs (window.ICONS)." },
                 "mark": { "type": "string", "enum": ["up", "down", "left", "right"] },
                 "checked": { "type": "boolean", "description": "Adds a check badge on the cell." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tiles": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "description": "bento template only. Mixed-size tiles on a 3x4 grid; w/h are span counts (grid-auto-flow dense fills holes).",
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "w": { "type": "integer", "enum": [1, 2], "description": "Column span (default 1)." },
+          "h": { "type": "integer", "enum": [1, 2], "description": "Row span (default 1)." },
+          "title": { "type": "string", "maxLength": 24 },
+          "big": { "type": "string", "maxLength": 8, "description": "Hero figure, e.g. '$4.12'." },
+          "bigSub": { "type": "string", "maxLength": 20, "description": "Mono caption under big." },
+          "tag": { "type": "string", "maxLength": 28, "description": "Mono accent line under the title." },
+          "visual": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["stack", "scatter", "flow", "hub", "loop", "bars", "dots", "compare", "iconrow", "timeline", "vs", "quadrant"]
+              }
+            },
+            "description": "Shape depends on type — see references/schema-guide.md for per-type fields."
+          },
+          "foot": { "type": "string", "maxLength": 24, "description": "Tile footer, mono." }
+        }
+      }
+    },
+    "versus": {
+      "type": "object",
+      "description": "compare template only. Two sides face off around a center rule.",
+      "required": ["left", "right"],
+      "properties": {
+        "left": {
+          "type": "object",
+          "required": ["name", "points"],
+          "properties": {
+            "name": { "type": "string", "maxLength": 16 },
+            "tone": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "points": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["label"],
+                "properties": {
+                  "label": { "type": "string", "maxLength": 22 },
+                  "note": { "type": "string", "maxLength": 14 }
+                }
+              }
+            }
+          }
+        },
+        "right": {
+          "type": "object",
+          "required": ["name", "points"],
+          "properties": {
+            "name": { "type": "string", "maxLength": 16 },
+            "tone": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "points": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["label"],
+                "properties": {
+                  "label": { "type": "string", "maxLength": 22 },
+                  "note": { "type": "string", "maxLength": 14 }
+                }
+              }
+            }
+          }
+        },
+        "verdict": { "type": "string", "maxLength": 60, "description": "One-line take, rendered in a full-width dark band." }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "description": "roadmap template only. One phase per column; also plotted on the header timeline.",
+      "items": {
+        "type": "object",
+        "required": ["label", "items"],
+        "properties": {
+          "label": { "type": "string", "maxLength": 18 },
+          "date": { "type": "string", "maxLength": 10, "description": "Mono date range, e.g. 'wk 1-2'." },
+          "tone": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "items": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string", "maxLength": 22 },
+                "icon": { "type": "string", "description": "Icon name from assets/icons.mjs (window.ICONS)." }
               }
             }
           }
