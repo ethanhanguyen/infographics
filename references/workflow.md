@@ -10,14 +10,48 @@ pick template → write content.json → validate → render → overflow-check 
 
 ## 1. Pick a template
 
-Choose by the *shape of the content*, not the topic:
+Choose by the *shape and count* of the content, not the topic:
 
 | Content shape | Template | Why |
 |---|---|---|
-| N concepts grouped into 1–6 themed bands, each card needs a small diagram | `concept-grid` | Sectioned cards with visual blocks; built for 3×N educational grids |
-| Flat list of numbered items where each needs a caption and a category | `technique-cards` | Dense numbered panels with captions; built for comparison / reference charts |
+| N concepts grouped into 1–6 themed bands, each card needs a small diagram | `concept-grid` | Sectioned cards with visual blocks; 3×N grid — pick N ≡ 0 (mod 3) |
+| Flat list of numbered items where each needs a caption and a category | `technique-cards` | Dense numbered panels with captions; flat 3-col grid — pick N ≡ 0 (mod 3) |
+| Odd count (7, 8, 10…), mixed item weights, or a hero figure wanted | `bento` | 3×4 = 12-cell dense grid; tile spans (w×h) must sum to exactly 12, 2–8 tiles |
+| A binary stance, debate, or A-vs-B decision | `compare` | Two-column face-off with a verdict band |
 | Items that must be ranked/graded into groups | `tier-table` | Graded rows of icon cells; built for S/A/B/C boards |
+| A sequenced plan (phases over time) | `roadmap` | Phased timeline slide, landscape |
 | A reference image the user wants matched | `custom` | Follow [`new-templates.md`](new-templates.md) — but map to an existing template first (see below) |
+
+### Count arithmetic (hard, enforced by validate for bento)
+
+Fixed grids punish wrong counts with empty cells — an unfinished-looking board:
+
+- `concept-grid` / `technique-cards`: cards fill a 3-column grid. Use **6 or 9** cards
+  (7 items? pad with a framing card — the thesis or the CTA — or switch to `bento`).
+- `bento`: 3×4 grid, dense flow. Spans must cover all 12 cells: `four w:2 + four 1×1`,
+  `one w2h2 + one w:2 + six 1×1`, `one w2h2 + two w:2 + four 1×1`, or `five w:2 + two 1×1`
+  (order the tiles so wide tiles start rows; dense flow backfills the rest).
+- `tier-table` ≤ 6 rows · `roadmap` 2–5 phases · `compare` 3–6 points per side.
+
+### Visual × container fit
+
+Visuals render into a fixed strip per template. Match shape to space:
+
+| Visual | Needs | Safe in |
+|---|---|---|
+| `loop` | a square-ish area (ring + rim dots are height-bound) | any card ≥ ~130px tall strip |
+| `hub` | width for spokes | wide cards (w:2 tiles, 3-col cards) |
+| `bars` / `flow` row | width | wide cards; ≤ 3–4 nodes in narrow ones |
+| `stack`, `dots`, `compare`, `iconrow` | compact | small cards and tiles |
+
+### Punch checklist (score before delivering; target ≥ 8.5/10 overall)
+
+1. Thesis readable in 3 seconds (title + hero) — ×2 weight
+2. Diagrams encode meaning, not decoration — ×2
+3. Ink-per-area density: no dead zones — ×2
+4. Variety without noise (don't repeat one diagram type) 
+5. Focal hierarchy (one accent, clear reading order)
+6. Memorability: quotables in verdict/footer, numbers in visuals
 
 Before authoring anything custom: if the reference is ≥ ~80% similar to an existing template's
 layout, keep the template and write a `content.json` (with a palette from

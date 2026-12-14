@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `loop` visual: ring, center and steps now share one square `.v-ringbox` (sized by the
+  strip's height), so step dots sit on the rim in any container shape. Previously the ring
+  was sized by width (clipped in short strips) while steps used container-% coordinates
+  (dots drifted off the rim in wide-short containers, e.g. bento 1×1 tiles). Step anchor is
+  now the dot center; labels hang below. `concept-grid` example ring bumped 58 → 78 to keep
+  visual weight under the new height-relative sizing.
+
+### Changed
+
+- `validate.mjs` now enforces that bento tile spans cover all 12 grid cells (Σ w×h = 12) —
+  the rule `schema-guide.md` documented but never checked. Wrong sums fail with a hint
+  listing legal span spreads.
+- Template-selection logic upgraded in `SKILL.md` + `references/workflow.md` §1: decision
+  table covers all 7 templates (bento/compare/roadmap were missing), adds count arithmetic
+  (mod-3 grids, bento span spreads, tier/phase/point limits), a visual × container fit
+  matrix, and a 6-point punch checklist.
+
 ## [0.2.0] - 2026-12-13
 
 Quality gate + design polish + gallery.

@@ -359,8 +359,9 @@ else by name.
 ## Tiles (bento only)
 
 Mixed-size tile dashboard on a 3×4 grid — one-screen status boards, metric summaries.
-Grid flows dense: `w: 2` spans two columns, `h: 2` spans two rows; with a spread of
-1×1 / 2×1 / 1×2 tiles the 12 cells fill without holes (count spans: they must sum to 12).
+Grid flows dense: `w: 2` spans two columns, `h: 2` spans two rows. Tile spans **must cover
+all 12 cells** (enforced by `validate.mjs`): with a spread of 1×1 / 2×1 / 1×2 / 2×2 tiles
+the grid fills without holes (count spans: Σ w×h = 12).
 Palette default `cream`, canvas 1080×1350.
 
 | Field | Type | Max | Notes |

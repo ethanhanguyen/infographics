@@ -25,10 +25,13 @@ unless following the custom-template path.
 
 ## Workflow
 
-1. **Pick template** from `references/schema-guide.md`:
-   - `concept-grid` — sectioned cards with small diagrams (3×N educational grids)
-   - `technique-cards` — dense numbered panels with captions (comparison/reference charts)
-   - `tier-table` — graded rows of icon cells (S/A/B/C boards)
+1. **Pick template** by the *shape and count* of the content (see `references/workflow.md` §1):
+   - `concept-grid` — sectioned cards with small diagrams (3×N educational grids; N ≡ 0 mod 3)
+   - `technique-cards` — dense numbered panels with captions (flat 3-col grid; N ≡ 0 mod 3)
+   - `bento` — mixed-size tile dashboard with a hero (3×4 = 12 cells; spans must sum to 12)
+   - `compare` — two-column face-off with a verdict band (binary stances, A vs B)
+   - `tier-table` — graded rows of icon cells (S/A/B/C boards, ≤ 6 rows)
+   - `roadmap` — phased timeline slide (2–5 phases, landscape)
    - `custom` — new style from a reference image (step 6b of `references/new-templates.md`)
 2. **Write `content.json`** in the working dir. Follow `references/schema-guide.md`
    field-by-field. Respect char budgets — they are enforced, not advisory.

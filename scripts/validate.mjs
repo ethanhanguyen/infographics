@@ -424,6 +424,10 @@ async function main() {
           visuals++;
         }
       });
+      const cells = tiles.reduce((n, tl) => n + (tl.w || 1) * (tl.h || 1), 0);
+      if (cells !== 12) {
+        add("tiles", `tile spans cover ${cells} of 12 grid cells`, "adjust w/h so (w*h) sums to exactly 12 — e.g. four w:2 + four 1x1, or one w2h2 + one w:2 + six 1x1");
+      }
     }
   }
 

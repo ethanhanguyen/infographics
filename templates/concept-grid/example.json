@@ -108,7 +108,7 @@
           "foot": "THINK / ACT / CHECK",
           "visual": {
             "type": "loop",
-            "ring": 58,
+            "ring": 78,
             "center": { "big": "4", "small": "step" },
             "steps": [
               { "label": "think", "x": 50, "y": 15 },
