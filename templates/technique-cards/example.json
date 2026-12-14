@@ -1,0 +1,236 @@
+{
+  "template": "technique-cards",
+  "size": { "w": 1080, "h": 1350 },
+  "palette": "paper",
+  "header": {
+    "title": "15 [[LLM Fine-Tuning]] Techniques",
+    "legend": [
+      { "label": "Frozen", "tone": 3 },
+      { "label": "Trainable", "tone": 2 }
+    ]
+  },
+  "sections": [
+    {
+      "label": "PEFT",
+      "tone": 1,
+      "cards": [
+        {
+          "title": "LoRA",
+          "chip": "PEFT",
+          "visual": {
+            "type": "flow",
+            "dir": "col",
+            "nodes": [
+              { "label": "W (frozen) → B·A", "shape": "rect" },
+              { "label": "merge → h", "shape": "pill" }
+            ]
+          },
+          "caption": "Freezes W and learns a low-rank update BA; merges back in with zero added latency."
+        },
+        {
+          "title": "QLoRA",
+          "chip": "PEFT",
+          "visual": {
+            "type": "flow",
+            "dir": "col",
+            "nodes": [
+              { "label": "W 4-bit NF4", "shape": "rect" },
+              { "label": "LoRA BF16 on top", "shape": "pill" }
+            ]
+          },
+          "caption": "LoRA on a frozen 4-bit (NF4) base; tunes a 65B model on a single 48GB GPU."
+        },
+        {
+          "title": "Prefix Tuning",
+          "chip": "PEFT",
+          "visual": {
+            "type": "stack",
+            "items": [
+              { "label": "Prefix P (train)", "tone": 1 },
+              { "label": "Frozen layers", "tone": 3 }
+            ]
+          },
+          "caption": "Prepends trainable key/value vectors at every layer; the model stays frozen."
+        }
+      ]
+    },
+    {
+      "label": "SFT",
+      "tone": 2,
+      "cards": [
+        {
+          "title": "Adapter Tuning",
+          "chip": "PEFT",
+          "visual": {
+            "type": "flow",
+            "dir": "col",
+            "nodes": [
+              { "label": "attention → r → FFN", "shape": "rect" },
+              { "label": "bottleneck module", "shape": "pill" }
+            ]
+          },
+          "caption": "Inserts small bottleneck modules inside each layer; only the adapters train."
+        },
+        {
+          "title": "Instruction Tuning",
+          "chip": "SFT",
+          "visual": {
+            "type": "flow",
+            "dir": "col",
+            "nodes": [
+              { "label": "summarize · translate", "shape": "pill" },
+              { "label": "instruction → response", "shape": "rect" }
+            ]
+          },
+          "caption": "Supervised training on instruction-response pairs so the model follows directions."
+        },
+        {
+          "title": "P-Tuning",
+          "chip": "PEFT",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              { "label": "P1 P2 The movie P3", "shape": "pill" },
+              { "label": "prompt encoder", "shape": "rect" }
+            ]
+          },
+          "caption": "A small encoder generates trainable prompt embeddings; strong on NLU tasks."
+        }
+      ]
+    },
+    {
+      "label": "PEFT",
+      "tone": 3,
+      "cards": [
+        {
+          "title": "BitFit",
+          "chip": "PEFT",
+          "visual": {
+            "type": "stack",
+            "items": [
+              { "label": "W frozen", "tone": 3 },
+              { "label": "only b trains", "tone": 1 }
+            ]
+          },
+          "caption": "Trains only the bias terms (<0.1% of params); all weights stay frozen."
+        },
+        {
+          "title": "Soft Prompts",
+          "chip": "PEFT",
+          "visual": {
+            "type": "flow",
+            "dir": "col",
+            "nodes": [
+              { "label": "soft prompt (train)", "shape": "pill" },
+              { "label": "frozen LLM → label", "shape": "rect" }
+            ]
+          },
+          "caption": "Learns prompt vectors at the input only; one frozen model serves many tasks."
+        },
+        {
+          "title": "RLHF",
+          "chip": "Align",
+          "visual": {
+            "type": "hub",
+            "center": { "label": "LLM" },
+            "spokes": [
+              { "label": "reward model", "icon": "award", "x": 22, "y": 30 },
+              { "label": "PPO", "icon": "route", "x": 78, "y": 30 },
+              { "label": "A·B rank", "icon": "users", "x": 50, "y": 85 }
+            ],
+            "wires": false
+          },
+          "caption": "Humans rank outputs; a reward model learns them, PPO updates the policy."
+        }
+      ]
+    },
+    {
+      "label": "Align",
+      "tone": 4,
+      "cards": [
+        {
+          "title": "RLAIF",
+          "chip": "Align",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              { "label": "A / B drafts", "shape": "rect" },
+              { "label": "AI judge + rules", "shape": "dark" }
+            ]
+          },
+          "caption": "An AI labeler guided by rules replaces human preference labels at lower cost."
+        },
+        {
+          "title": "DPO",
+          "chip": "Align",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              { "label": "chosen vs rejected", "shape": "rect" },
+              { "label": "DPO loss", "shape": "dark" }
+            ]
+          },
+          "caption": "Learns directly from chosen vs. rejected pairs; no reward model, no PPO."
+        },
+        {
+          "title": "GRPO",
+          "chip": "Align",
+          "visual": {
+            "type": "bars",
+            "rows": [
+              { "label": "o1", "value": 90 },
+              { "label": "o2", "value": 20 },
+              { "label": "o3", "value": 70 },
+              { "label": "o4", "value": 10 }
+            ],
+            "marker": 50
+          },
+          "caption": "Scores a group of answers against each other; no value network. Used in DeepSeek-R1."
+        },
+        {
+          "title": "RLVR",
+          "chip": "Align",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              { "label": "answer", "shape": "rect" },
+              { "label": "tests / checker", "shape": "dark" }
+            ]
+          },
+          "caption": "Reward from a checker (tests, math, parsers): 1 if correct, else 0."
+        },
+        {
+          "title": "Multi-Task Tuning",
+          "chip": "Setup",
+          "visual": {
+            "type": "hub",
+            "center": { "label": "LLM" },
+            "spokes": [
+              { "label": "summarize", "x": 16, "y": 25 },
+              { "label": "Q&A", "icon": "chat", "x": 84, "y": 25 },
+              { "label": "translate", "x": 16, "y": 80 },
+              { "label": "classify", "icon": "filter", "x": 84, "y": 80 }
+            ],
+            "wires": false
+          },
+          "caption": "Trains one model on many tasks at once so skills transfer across them."
+        },
+        {
+          "title": "Federated Tuning",
+          "chip": "Setup",
+          "visual": {
+            "type": "hub",
+            "center": { "label": "Server" },
+            "spokes": [
+              { "label": "client Δw", "icon": "lock", "x": 18, "y": 25 },
+              { "label": "client", "icon": "cpu", "x": 18, "y": 78 },
+              { "label": "global update", "icon": "globe", "x": 78, "y": 52 }
+            ],
+            "wires": false
+          },
+          "caption": "Clients train locally and share only weight updates; data never leaves."
+        }
+      ]
+    }
+  ]
+}

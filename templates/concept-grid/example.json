@@ -1,0 +1,181 @@
+{
+  "template": "concept-grid",
+  "size": { "w": 1080, "h": 1350 },
+  "palette": "cream",
+  "header": {
+    "title": "AI Engineering in [[9 concepts]]",
+    "subtitle": "The model is one part. The work is everything around it."
+  },
+  "sections": [
+    {
+      "label": "KNOWLEDGE",
+      "kicker": "WHAT THE MODEL CAN DRAW ON",
+      "tone": 1,
+      "cards": [
+        {
+          "num": "01",
+          "title": "Context engineering",
+          "tag": "what the model sees",
+          "foot": "PICK / ORDER",
+          "visual": {
+            "type": "stack",
+            "items": [
+              { "label": "instructions", "tone": 1 },
+              { "label": "history", "tone": 3 },
+              { "label": "docs", "tone": 2 },
+              { "label": "tool result", "tone": "td" }
+            ],
+            "note": "old chat"
+          }
+        },
+        {
+          "num": "02",
+          "title": "Embeddings",
+          "tag": "meaning as numbers",
+          "foot": "VECTOR / DISTANCE",
+          "visual": {
+            "type": "scatter",
+            "groups": [
+              { "tone": 3, "cx": 32, "cy": 42, "r": 44, "points": [[30, 40], [38, 36], [34, 52], [26, 55], [42, 48, true]] },
+              { "tone": 1, "cx": 70, "cy": 32, "r": 38, "points": [[66, 30], [72, 28], [70, 40], [76, 36]] },
+              { "tone": 2, "cx": 66, "cy": 72, "r": 36, "points": [[62, 70], [68, 68], [64, 80], [72, 76]] }
+            ],
+            "labels": [
+              { "text": "near cat, dog", "x": 38, "y": 12 },
+              { "text": "cat · dog", "x": 30, "y": 78 },
+              { "text": "car · bus", "x": 74, "y": 54 },
+              { "text": "pizza · taco", "x": 66, "y": 92 }
+            ]
+          }
+        },
+        {
+          "num": "03",
+          "title": "RAG",
+          "tag": "look it up, then answer",
+          "foot": "RETRIEVE / INJECT",
+          "visual": {
+            "type": "flow",
+            "dir": "col",
+            "nodes": [
+              { "label": "docs", "shape": "pill" },
+              { "label": "prompt", "shape": "rect" },
+              { "label": "answer", "shape": "dark" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "ACTION",
+      "kicker": "WHAT THE MODEL CAN DO",
+      "tone": 2,
+      "cards": [
+        {
+          "num": "04",
+          "title": "Tool calling",
+          "tag": "model asks, your code runs",
+          "foot": "REQUEST / RESULT",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              { "label": "model", "shape": "dark" },
+              { "label": "your code", "shape": "rect" }
+            ]
+          }
+        },
+        {
+          "num": "05",
+          "title": "MCP",
+          "tag": "plug a tool in once",
+          "foot": "ONE PROTOCOL",
+          "visual": {
+            "type": "hub",
+            "center": { "label": "MCP" },
+            "spokes": [
+              { "label": "db", "icon": "database", "x": 16, "y": 22 },
+              { "label": "files", "icon": "file", "x": 14, "y": 52 },
+              { "label": "git", "icon": "git", "x": 18, "y": 82 },
+              { "label": "IDE", "icon": "terminal", "x": 84, "y": 22 },
+              { "label": "chat", "icon": "chat", "x": 86, "y": 52 },
+              { "label": "agent", "icon": "sparkles", "x": 82, "y": 82 }
+            ]
+          }
+        },
+        {
+          "num": "06",
+          "title": "Agents",
+          "tag": "loop until done",
+          "foot": "THINK / ACT / CHECK",
+          "visual": {
+            "type": "loop",
+            "ring": 58,
+            "center": { "big": "4", "small": "step" },
+            "steps": [
+              { "label": "think", "x": 50, "y": 12 },
+              { "label": "act", "x": 88, "y": 62 },
+              { "label": "check", "x": 14, "y": 70 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "RELIABILITY",
+      "kicker": "WHETHER YOU CAN TRUST IT",
+      "tone": 3,
+      "cards": [
+        {
+          "num": "07",
+          "title": "Guardrails",
+          "tag": "check what goes in and out",
+          "foot": "INPUT / OUTPUT",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              { "label": "in", "shape": "pill" },
+              { "label": "check", "shape": "dark" },
+              { "label": "out", "shape": "pill" }
+            ]
+          }
+        },
+        {
+          "num": "08",
+          "title": "Evals",
+          "tag": "test every change",
+          "foot": "TEST / SCORE",
+          "visual": {
+            "type": "dots",
+            "cols": 8,
+            "total": 32,
+            "pass": 19,
+            "fail": [21],
+            "tag": "prompt v13",
+            "score": "19",
+            "sub": "of 32 pass"
+          }
+        },
+        {
+          "num": "09",
+          "title": "Observability",
+          "tag": "see every step",
+          "foot": "TRACE / COST",
+          "visual": {
+            "type": "bars",
+            "rows": [
+              { "label": "request", "value": 100, "tone": "dark" },
+              { "label": "retrieve", "value": 32, "tone": "a1", "note": "442ms" },
+              { "label": "model", "value": 58, "tone": "a2", "note": "597ms" },
+              { "label": "tool call", "value": 16 },
+              { "label": "model", "value": 24 }
+            ],
+            "marker": 92
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "left": "knowledge · action · reliability",
+    "right": "@undefinedKi"
+  }
+}

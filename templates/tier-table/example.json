@@ -1,0 +1,50 @@
+{
+  "template": "tier-table",
+  "size": { "w": 1080, "h": 1080 },
+  "palette": "slate",
+  "header": {
+    "title": "What actually compounds",
+    "subtitle": "Moat audit of an AI product"
+  },
+  "tiers": [
+    {
+      "grade": "S",
+      "color": "#F26B5E",
+      "cells": [
+        { "label": "Brand", "icon": "award", "mark": "up", "checked": true },
+        { "label": "Distribution", "icon": "truck", "mark": "up" },
+        { "label": "Proprietary data", "icon": "database", "mark": "up" },
+        { "label": "Scarce assets", "icon": "diamond", "mark": "up" }
+      ]
+    },
+    {
+      "grade": "A",
+      "color": "#F2A65E",
+      "cells": [
+        { "label": "Network effects", "icon": "network", "mark": "right" },
+        { "label": "Capital", "icon": "coin", "mark": "right" }
+      ]
+    },
+    {
+      "grade": "B",
+      "color": "#E8D45E",
+      "cells": [
+        { "label": "Customer lock-in", "icon": "lock", "mark": "right" }
+      ]
+    },
+    {
+      "grade": "C",
+      "color": "#E8C84E",
+      "cells": [
+        { "label": "Product or service", "icon": "box", "mark": "down" },
+        { "label": "Technology or IP", "icon": "cpu", "mark": "down" },
+        { "label": "Cost structure", "icon": "tag", "mark": "down", "checked": true },
+        { "label": "Expertise", "icon": "book", "mark": "down" }
+      ]
+    }
+  ],
+  "footer": {
+    "left": "moat · audit",
+    "right": "v1"
+  }
+}
