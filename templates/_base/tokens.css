@@ -1,0 +1,72 @@
+/* tokens.css — palettes + typography tokens.
+   A template opts into a palette via data-palette on #canvas.
+   Custom palettes: content.palette = { bg, surface, ink, muted, line, a1..a5, dark } */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/Inter-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --font-sans: "Inter", -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --r-card: 18px;
+  --r-sm: 10px;
+  --bw: 1px;
+}
+
+#canvas[data-palette="cream"] {
+  --bg: #f2f0e6;
+  --surface: #fbfaf4;
+  --ink: #22211b;
+  --muted: #8a8878;
+  --line: #e3e0d2;
+  --dark: #2a2a24;
+  --a1: #8b7fd4; /* violet */
+  --a2: #e8845e; /* orange */
+  --a3: #5b8a6b; /* green  */
+  --a4: #d9a441; /* amber  */
+  --a5: #4a7a8c; /* teal   */
+  --bad: #c0392b; /* fail  */
+}
+
+#canvas[data-palette="paper"] {
+  --bg: #edeae0;
+  --surface: #ffffff;
+  --ink: #17170f;
+  --muted: #6b6b60;
+  --line: #d8d8cc;
+  --dark: #1c1c14;
+  --a1: #e6d98a; /* yellow tint */
+  --a2: #cfe0b8; /* green tint  */
+  --a3: #d9d2f0; /* purple tint */
+  --a4: #6b8f3c; /* green       */
+  --a5: #8c4a5e; /* rose        */
+  --bad: #c0392b; /* fail        */
+}
+
+#canvas[data-palette="slate"] {
+  --bg: #16160f;
+  --surface: #f4f2e8;
+  --ink: #f4f2e8;
+  --muted: #8f8d7f;
+  --line: #2e2e24;
+  --dark: #0e0e09;
+  --a1: #f26b5e; /* red    */
+  --a2: #f2a65e; /* orange */
+  --a3: #e8d45e; /* yellow */
+  --a4: #9db95e; /* lime   */
+  --a5: #7fb0a8; /* teal   */
+  --bad: #e05d4f; /* fail  */
+}

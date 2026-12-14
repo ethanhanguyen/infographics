@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Infographic content spec",
+  "description": "Content-only description of an infographic. Design lives in templates; this file carries words, numbers, structure. Rendered by scripts/render.mjs.",
+  "type": "object",
+  "required": ["template", "header"],
+  "properties": {
+    "template": {
+      "type": "string",
+      "enum": ["concept-grid", "technique-cards", "tier-table", "custom"],
+      "description": "Which template renders this content. 'custom' = agent authors template in a temp dir following references/new-templates.md."
+    },
+    "size": {
+      "type": "object",
+      "properties": {
+        "w": { "type": "integer", "minimum": 320, "maximum": 4000 },
+        "h": { "type": "integer", "minimum": 320, "maximum": 6000 }
+      },
+      "description": "Canvas px. Social defaults: 1080x1350 (post), 1200x630 (OG), 1080x1080 (square), 1920x1080 (slide)."
+    },
+    "palette": {
+      "oneOf": [
+        { "type": "string", "enum": ["cream", "paper", "slate"] },
+        {
+          "type": "object",
+          "properties": {
+            "bg": { "type": "string" },
+            "surface": { "type": "string" },
+            "ink": { "type": "string" },
+            "muted": { "type": "string" },
+            "line": { "type": "string" },
+            "dark": { "type": "string" },
+            "accents": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5 }
+          }
+        }
+      ],
+      "description": "Named palette or explicit token object (from scripts/palette.mjs on a reference image)."
+    },
+    "header": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "maxLength": 60, "description": "Use [[text]] to accent a span, e.g. 'AI Engineering in [[9 concepts]]'." },
+        "subtitle": { "type": "string", "maxLength": 90 },
+        "chip": { "type": "string", "maxLength": 30, "description": "Optional small pill top-right (e.g. author handle)." },
+        "legend": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["label", "tone"],
+            "properties": { "label": { "type": "string", "maxLength": 24 }, "tone": { "type": "integer", "minimum": 1, "maximum": 5 } }
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["cards"],
+        "properties": {
+          "label": { "type": "string", "maxLength": 20, "description": "Section band label, e.g. KNOWLEDGE." },
+          "kicker": { "type": "string", "maxLength": 36, "description": "Mono text after the label dot." },
+          "tone": { "type": "integer", "minimum": 1, "maximum": 5, "description": "Accent used for label dot + card tags." },
+          "cards": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "num": { "type": "string", "maxLength": 4, "description": "Corner index, e.g. 01." },
+                "title": { "type": "string", "maxLength": 28 },
+                "tag": { "type": "string", "maxLength": 32, "description": "Mono accent line under title." },
+                "chip": { "type": "string", "maxLength": 12, "description": "Right-aligned category pill (technique-cards)." },
+                "foot": { "type": "string", "maxLength": 28, "description": "Card footer, e.g. 'PICK / ORDER'." },
+                "caption": { "type": "string", "maxLength": 140, "description": "Bottom caption sentence (technique-cards)." },
+                "visual": {
+                  "type": "object",
+                  "required": ["type"],
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": ["stack", "scatter", "flow", "hub", "loop", "bars", "dots", "compare", "iconrow"]
+                    }
+                  },
+                  "description": "Shape depends on type — see references/schema-guide.md for per-type fields."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tiers": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "tier-table template only. Each row is one tier.",
+      "items": {
+        "type": "object",
+        "required": ["grade", "cells"],
+        "properties": {
+          "grade": { "type": "string", "maxLength": 3 },
+          "color": { "type": "string", "description": "Tier cell background (any CSS color)." },
+          "cells": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string", "maxLength": 26 },
+                "icon": { "type": "string", "description": "Icon name from assets/icons.mjs (window.ICONS)." },
+                "mark": { "type": "string", "enum": ["up", "down", "left", "right"] },
+                "checked": { "type": "boolean", "description": "Adds a check badge on the cell." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "left": { "type": "string", "maxLength": 48 },
+        "right": { "type": "string", "maxLength": 32 }
+      }
+    }
+  }
+}

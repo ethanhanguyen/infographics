@@ -1,0 +1,191 @@
+/* base.css — shared primitives + visual-block styles.
+   Templates add their own template.css for layout; visuals styled here. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+#canvas {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* accent emphasis inside titles: content uses [[word]] markers */
+.acc { color: var(--a1); }
+.acc2 { color: var(--a2); }
+.acc3 { color: var(--a3); }
+
+/* ---------- shared card primitives ---------- */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; padding: 5px 14px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+  white-space: nowrap;
+}
+.pill.t1 { background: var(--a1); color: var(--bg); }
+.pill.t2 { background: var(--a2); color: var(--bg); }
+.pill.t3 { background: var(--a3); color: var(--bg); }
+.pill.t4 { background: var(--a4); color: var(--bg); }
+.pill.t5 { background: var(--a5); color: var(--bg); }
+.pill.td { background: var(--dark); color: var(--surface); }
+.pill.tl { background: var(--line); color: var(--ink); }
+
+.chip {
+  display: inline-flex; align-items: center;
+  border-radius: 7px; padding: 3px 10px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+  white-space: nowrap;
+}
+.chip.t1 { background: color-mix(in srgb, var(--a1) 22%, var(--surface)); color: var(--a1); }
+.chip.t2 { background: color-mix(in srgb, var(--a2) 22%, var(--surface)); color: var(--a2); }
+.chip.t3 { background: color-mix(in srgb, var(--a3) 26%, var(--surface)); color: var(--a3); }
+.chip.t4 { background: color-mix(in srgb, var(--a4) 26%, var(--surface)); color: var(--a4); }
+.chip.t5 { background: color-mix(in srgb, var(--a5) 22%, var(--surface)); color: var(--a5); }
+.chip.td { background: var(--dark); color: var(--surface); }
+
+.dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--a1); flex: none;
+}
+.dot.t2 { background: var(--a2); }
+.dot.t3 { background: var(--a3); }
+
+/* ---------- visual: stack (pills inside a container) ---------- */
+.v-stack {
+  display: flex; flex-direction: column; gap: 9px; align-items: stretch;
+  border: 1.5px solid var(--ink); border-radius: 14px; padding: 14px;
+  background: var(--surface); position: relative;
+}
+.v-stack .v-note {
+  position: absolute; left: -10px; bottom: 16px;
+  background: var(--line); color: var(--ink); border-radius: 8px;
+  padding: 4px 12px; font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+}
+.v-stack .pill { justify-content: center; }
+
+/* ---------- visual: scatter (clustered dots) ---------- */
+.v-scatter { position: relative; height: 100%; min-height: 120px; }
+.v-scatter .v-blob {
+  position: absolute; border-radius: 50%; opacity: 0.45;
+}
+.v-scatter .v-pt {
+  position: absolute; width: 13px; height: 13px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.v-scatter .v-pt.core { width: 20px; height: 20px; border: 3px solid var(--ink); background: var(--ink); }
+.v-scatter .v-lbl {
+  position: absolute; font-family: var(--font-mono); font-size: 12.5px;
+  font-weight: 600; color: var(--ink); white-space: nowrap; transform: translate(-50%, 0);
+}
+
+/* ---------- visual: flow (chained nodes with arrows) ---------- */
+.v-flow { display: flex; align-items: center; gap: 8px; height: 100%; min-height: 110px; }
+.v-flow .v-node {
+  border-radius: 10px; padding: 10px 14px; font-family: var(--font-mono);
+  font-size: 13px; font-weight: 600; white-space: nowrap; flex: none;
+}
+.v-flow .v-node.rect { background: var(--surface); border: 1.5px solid var(--ink); color: var(--ink); }
+.v-flow .v-node.pill { background: var(--line); color: var(--ink); border-radius: 999px; }
+.v-flow .v-node.dark { background: var(--dark); color: var(--surface); }
+.v-flow .v-node.a2 { background: var(--a2); color: var(--bg); }
+.v-flow .v-node.a1 { background: var(--a1); color: var(--bg); }
+.v-flow .v-arrow { color: var(--ink); flex: none; display: flex; }
+.v-flow .v-arrow svg { width: 18px; height: 18px; }
+.v-flow.v-col { flex-direction: column; align-items: stretch; }
+.v-flow.v-col .v-arrow { transform: rotate(90deg); align-self: center; }
+
+/* ---------- visual: hub (center node + spokes) ---------- */
+.v-hub { position: relative; height: 100%; min-height: 130px; }
+.v-hub .v-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  border-radius: 999px; padding: 14px 20px; background: var(--dark); color: var(--surface);
+  font-family: var(--font-mono); font-weight: 700; font-size: 15px; z-index: 2;
+}
+.v-hub .v-spoke {
+  position: absolute; border-radius: 999px; padding: 7px 14px;
+  background: var(--surface); border: 1.5px solid var(--ink);
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+  display: inline-flex; gap: 6px; align-items: center; z-index: 2;
+}
+.v-hub .v-spoke svg { width: 15px; height: 15px; }
+.v-hub svg.v-wire { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+/* ---------- visual: loop (steps around a center) ---------- */
+.v-loop { position: relative; height: 100%; min-height: 130px; }
+.v-loop .v-ring {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  border: 2px dashed var(--muted); border-radius: 50%;
+}
+.v-loop .v-num {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  text-align: center; font-weight: 800; font-size: 30px; line-height: 1;
+}
+.v-loop .v-num small { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--muted); }
+.v-loop .v-step {
+  position: absolute; display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink);
+}
+.v-loop .v-step .b { width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); }
+
+/* ---------- visual: bars (labeled horizontal bars) ---------- */
+.v-bars { display: flex; flex-direction: column; gap: 8px; height: 100%; justify-content: center; position: relative; }
+.v-bars .v-rows { display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: center; min-width: 0; position: relative; }
+.v-bars .v-row { display: grid; grid-template-columns: 88px 1fr; gap: 10px; align-items: center; }
+.v-bars .v-lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink); }
+.v-bars .v-track { position: relative; height: 16px; border-radius: 4px; background: var(--line); }
+.v-bars .v-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.v-bars .v-fill.dark { background: var(--dark); }
+.v-bars .v-fill.a1 { background: var(--a1); }
+.v-bars .v-fill.a2 { background: var(--a2); }
+.v-bars .v-val {
+  position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%);
+  font-family: var(--font-mono); font-size: 11px; color: var(--ink); white-space: nowrap;
+}
+.v-bars .v-marker {
+  position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bad, #c0392b); z-index: 2;
+}
+
+/* ---------- visual: dots (pass/fail grid) ---------- */
+.v-dots { display: flex; flex-direction: column; gap: 8px; height: 100%; justify-content: center; }
+.v-dots .v-grid { display: grid; gap: 6px; }
+.v-dots .v-cell { width: 18px; height: 18px; border-radius: 5px; background: var(--line); }
+.v-dots .v-cell.pass { background: var(--a3); }
+.v-dots .v-cell.fail { background: var(--bad, #c0392b); }
+.v-dots .v-cell.pending { background: var(--line); opacity: 0.55; }
+.v-dots .v-side { display: flex; align-items: center; gap: 14px; }
+.v-dots .v-score { font-weight: 800; font-size: 30px; line-height: 1; }
+.v-dots .v-score small { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); font-weight: 600; }
+.v-dots .v-tag { background: var(--dark); color: var(--surface); border-radius: 999px; padding: 6px 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+
+/* ---------- visual: compare (ok / not-ok list) ---------- */
+.v-compare { display: flex; flex-direction: column; gap: 8px; justify-content: center; height: 100%; }
+.v-compare .v-item {
+  display: flex; align-items: center; gap: 10px;
+  border: 1.5px solid var(--ink); border-radius: 10px; padding: 9px 12px;
+  background: var(--surface); font-size: 14px; font-weight: 600;
+}
+.v-compare .v-badge {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.v-compare .v-badge.ok { background: var(--a3); color: #fff; }
+.v-compare .v-badge.no { background: var(--bad, #c0392b); color: #fff; }
+.v-compare .v-badge svg { width: 13px; height: 13px; }
+.v-compare .v-item.no { opacity: 0.75; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+/* ---------- visual: iconrow (icon + label tiles) ---------- */
+.v-iconrow { display: flex; flex-direction: column; gap: 8px; justify-content: center; height: 100%; }
+.v-iconrow .v-item {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--ink);
+}
+.v-iconrow .v-item svg { width: 18px; height: 18px; color: var(--a2); flex: none; }
+
+/* ---------- icon sprite helper ---------- */
+.ic { display: inline-flex; flex: none; }
+.ic svg { width: 100%; height: 100%; display: block; }
